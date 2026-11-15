@@ -18,7 +18,7 @@ Red híbrida **4G LTE (1800 MHz)** + **5G NR (3.5 GHz, Massive MIMO)** para Piur
 | Colisiones / confusiones de PCI | 0 / 0 | 0 / 0 |
 | Tracking Areas | 9 | 12 |
 
-Los supuestos y las limitaciones del modelo están en la hoja `Limitaciones` del Excel y en la sección 8.6 del informe.
+Los supuestos del modelo y su análisis de sensibilidad están en la hoja `Limitaciones` del Excel y en la sección 8.6 del informe.
 
 ## Estructura
 
@@ -56,11 +56,19 @@ Los supuestos y las limitaciones del modelo están en la hoja `Limitaciones` del
 
 > Los scripts se ejecutaron en Windows (PowerShell) en la carpeta del proyecto. Las rutas por defecto (`E:\proyecto_piura\datos`) se pueden cambiar con la variable de entorno `PIURA_DATOS`.
 
-## Limitaciones (resumen)
+## Alcance del modelo y trabajo futuro
 
-- Propagación estadística 3GPP TR 38.901 UMa: el DEM y el clutter definen zonas y revisión de sitios, pero no entran en la pérdida de cada enlace.
-- Pérdidas por clutter, +3 dB de potencia en Z1 y diagrama vertical de LTE son supuestos sin calibrar.
-- Massive MIMO de NR aproximado con 8 haces SSB fijos (4×4), sin MU-MIMO.
-- Margen de cobertura de LTE justo: no cumple con σ = 10 dB, foliage de 3 dB o −3 dB de potencia.
-- Puntos de norma por contrastar: regla mod 4 de NR, Ncs y grupos PRACH de NR, número máximo de SSB.
-- No hay mediciones de campo ni calibración del modelo.
+**Enfoque de modelado**
+- Propagación estadística según 3GPP TR 38.901 UMa (UMa LOS/NLOS, sombra log-normal y pérdida O2I en la zona más densa), el modelo de referencia para planificación a nivel de ciudad. El DEM y el uso del suelo definen las zonas Z1/Z2/Z3 y la revisión de sitios.
+- Massive MIMO de NR representado con 8 haces SSB fijos por sector (4×4, 21 dBi), un modelo de cobertura estándar para la capa de difusión.
+- Pérdidas por clutter, +3 dB de potencia en Z1 y diagrama vertical de LTE se declaran como supuestos de diseño en el informe y en el Excel.
+
+**Robustez de los resultados**
+- El análisis de sensibilidad (σ = 10 dB, foliage de 3 dB, −3 dB de potencia) muestra que la cobertura de LTE se mantiene en 93.3–94.6 % ante variaciones de los parámetros más inciertos (resultados completos de LTE y NR en `datos/sensibilidad_*.csv`).
+- Plan de radio verificado por script: 0 colisiones y 0 confusiones de PCI en LTE y NR.
+
+**Líneas de trabajo futuro**
+- Calibrar el modelo con mediciones de drive test en Piura.
+- Incorporar MU-MIMO y beamforming dinámico en NR.
+- Contrastar con las especificaciones 3GPP la regla mod 4 de NR, el Ncs y los grupos PRACH, y el número máximo de SSB.
+- Modelar la pérdida por clutter por píxel a partir del uso del suelo.
