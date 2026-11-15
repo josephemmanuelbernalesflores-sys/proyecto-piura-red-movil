@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1830" width="1000" height="1830" font-family="Arial, Liberation Sans, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#444"/></marker>
+<marker id="o" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#C55A11"/></marker></defs>
+<rect width="1000" height="1830" fill="#fff"/>
+<rect x="60" y="30" width="560" height="70" rx="35.0" fill="#1F3864"/>
+<text x="340.0" y="60.0" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">INICIO · Consigna y ficha de asignación</text>
+<text x="340.0" y="82.0" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">Piura: 90 km², 520 000 hab. · RSRP ≥ −105 dBm en ≥ 95 % del área</text>
+<rect x="60" y="140" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,150 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="162" r="14" fill="#fff"/>
+<text x="86" y="168" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">1</text>
+<text x="110" y="169" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Caracterización GIS y zona de cómputo</text>
+<text x="76" y="210" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Límite administrativo, DEM Copernicus GLO-30, uso de suelo</text>
+<text x="76" y="233" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">ESA WorldCover. Zona de diseño 90,1 km² + colchón de 2 km.</text>
+<text x="76" y="256" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Zonas: Z1 núcleo denso · Z2 consolidado · Z3 periurbano.</text>
+<rect x="345.29999999999995" y="266" width="262.70000000000005" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="476.65" y="283" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">QGIS · Python (scripts 01–17)</text>
+<rect x="60" y="340" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,350 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="362" r="14" fill="#fff"/>
+<text x="86" y="368" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">2</text>
+<text x="110" y="369" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Dimensionamiento teórico (Link Budget)</text>
+<text x="76" y="410" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">EIRP, KTB, NF, SINR; márgenes de sombra y O2I → MAPL</text>
+<text x="76" y="433" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">→ radio de celda (3GPP TR 38.901 UMa) → área de sitio</text>
+<text x="76" y="456" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">→ número de eNB (LTE 1800) y gNB (NR 3,5 GHz) por zona.</text>
+<rect x="461.5" y="466" width="146.5" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="534.75" y="483" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">Excel formulado</text>
+<rect x="60" y="540" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,550 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="562" r="14" fill="#fff"/>
+<text x="86" y="568" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">3</text>
+<text x="110" y="569" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Diseño de sitios, azimut y tilt</text>
+<text x="76" y="610" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Mallas hexagonales por zona ajustadas al conteo del Excel;</text>
+<text x="76" y="633" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">sitios reubicados fuera de agua; verificación de clutter;</text>
+<text x="76" y="656" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">3 sectores por sitio, altura 30 m, tilt según distancia.</text>
+<rect x="345.29999999999995" y="666" width="262.70000000000005" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="476.65" y="683" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">QGIS · Python (scripts 18–22)</text>
+<rect x="60" y="740" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,750 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="762" r="14" fill="#fff"/>
+<text x="86" y="768" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">4</text>
+<text x="110" y="769" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Simulación RF (zona de diseño)</text>
+<text x="76" y="810" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">RSRP, SINR, RSRQ y throughput en rejilla de 25 m:</text>
+<text x="76" y="833" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">38.901 UMa LOS/NLOS, O2I en Z1, foliage, sombra log-normal,</text>
+<text x="76" y="856" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">patrón de antena 65°, interferencia de todos los sectores.</text>
+<rect x="403.4" y="866" width="204.60000000000002" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="505.70000000000005" y="883" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">Python (scripts 23–25)</text>
+<line x1="340.0" y1="300" x2="340.0" y2="340" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="500" x2="340.0" y2="540" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="700" x2="340.0" y2="740" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="100" x2="340.0" y2="140" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="900" x2="340.0" y2="940" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<polygon points="340.0,940 610,1010.0 340.0,1080 70,1010.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="2.5"/>
+<text x="340.0" y="1004.0" font-size="18" font-weight="bold" fill="#7F6000" text-anchor="middle" font-style="normal">¿Cobertura de área ≥ 95 %</text>
+<text x="340.0" y="1028.0" font-size="16.5" font-weight="normal" fill="#7F6000" text-anchor="middle" font-style="normal">y SINR/RSRQ aceptables?</text>
+<rect x="680" y="918" width="290" height="190" rx="10" fill="#fff" stroke="#C55A11" stroke-width="2.5"/>
+<path d="M680,928 a10,10 0 0 1 10,-10 h270 a10,10 0 0 1 10,10 v34 h-290 z" fill="#C55A11"/>
+<circle cx="706" cy="940" r="14" fill="#fff"/>
+<text x="706" y="946" font-size="17" font-weight="bold" fill="#C55A11" text-anchor="middle" font-style="normal">↻</text>
+<text x="730" y="947" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Optimización RF</text>
+<text x="696" y="988" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Rotación de azimut,</text>
+<text x="696" y="1011" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">tilt (Z1 y resto),</text>
+<text x="696" y="1034" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">potencia en Z1;</text>
+<text x="696" y="1057" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">comparar antes / después.</text>
+<rect x="861.3" y="1074" width="96.7" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="909.65" y="1091" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">script 27</text>
+<line x1="610" y1="1010.0" x2="680" y2="1010.0" stroke="#C00000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="642" y="1001.0" font-size="16" font-weight="bold" fill="#C00000" text-anchor="start" font-style="normal">NO</text>
+<path d="M825.0,918 V820 H620" fill="none" stroke="#C55A11" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="835.0" y="810" font-size="15" font-weight="bold" fill="#C55A11" text-anchor="start" font-style="normal">Re-simular</text>
+<line x1="340.0" y1="1080" x2="340.0" y2="1120" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="352.0" y="1110" font-size="16" font-weight="bold" fill="#2E7D32" text-anchor="start" font-style="normal">SÍ</text>
+<rect x="60" y="1120" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,1130 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="1142" r="14" fill="#fff"/>
+<text x="86" y="1148" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">5</text>
+<text x="110" y="1149" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Planificación de parámetros radio</text>
+<text x="76" y="1190" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">PCI (sin colisión ni confusión, mod 30; mod 3 por coloreado</text>
+<text x="76" y="1213" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">de vecinas), raíces PRACH Zadoff-Chu y Ncs, Tracking Areas</text>
+<text x="76" y="1236" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">y listas TAL a partir del mapa de servidores.</text>
+<rect x="436.6" y="1246" width="171.4" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="522.3" y="1263" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">Python (script 26)</text>
+<rect x="60" y="1320" width="560" height="160" rx="10" fill="#fff" stroke="#2E7D32" stroke-width="2.5"/>
+<path d="M60,1330 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#2E7D32"/>
+<circle cx="86" cy="1342" r="14" fill="#fff"/>
+<text x="86" y="1348" font-size="17" font-weight="bold" fill="#2E7D32" text-anchor="middle" font-style="normal">6</text>
+<text x="110" y="1349" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Verificación y análisis de KPIs</text>
+<text x="76" y="1390" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Histogramas y CDF de RSRP, SINR, RSRQ y throughput;</text>
+<text x="76" y="1413" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">zonas débiles; sensibilidad de σ, altura, foliage y potencia;</text>
+<text x="76" y="1436" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">auditoría del libro Excel.</text>
+<rect x="403.4" y="1446" width="204.60000000000002" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="505.70000000000005" y="1463" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">Python (scripts 28–29)</text>
+<rect x="60" y="1520" width="560" height="160" rx="10" fill="#fff" stroke="#1F3864" stroke-width="2.5"/>
+<path d="M60,1530 a10,10 0 0 1 10,-10 h540 a10,10 0 0 1 10,10 v34 h-560 z" fill="#1F3864"/>
+<circle cx="86" cy="1542" r="14" fill="#fff"/>
+<text x="86" y="1548" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">7</text>
+<text x="110" y="1549" font-size="19" font-weight="bold" fill="#fff" text-anchor="start" font-style="normal">Documentación y comparación</text>
+<text x="76" y="1590" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Excel v4, mapas, tabla de sitios (Anexo), informe PDF y</text>
+<text x="76" y="1613" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">sustentación; contraste con el proyecto Atoll del grupo</text>
+<text x="76" y="1636" font-size="16.5" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">(mismos sitios, misma zona de cómputo).</text>
+<rect x="395.1" y="1646" width="212.9" height="24" rx="12" fill="#DDEBF7" stroke="#2E75B6"/>
+<text x="501.54999999999995" y="1663" font-size="13.5" font-weight="bold" fill="#1F3864" text-anchor="middle" font-style="normal">Informe · Excel · Atoll</text>
+<line x1="340.0" y1="1280" x2="340.0" y2="1320" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="1480" x2="340.0" y2="1520" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="340.0" y1="1680" x2="340.0" y2="1730" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="1730" width="560" height="60" rx="30.0" fill="#1F3864"/>
+<text x="340.0" y="1766.0" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">FIN · Entregables listos</text>
+<rect x="680" y="1330" width="290" height="275" rx="10" fill="#F7F9FC" stroke="#BFBFBF"/>
+<text x="694" y="1358" font-size="17" font-weight="bold" fill="#1F3864" text-anchor="start" font-style="normal">Leyenda y alcance</text>
+<rect x="694" y="1374" width="20" height="16" rx="3" fill="#1F3864"/>
+<text x="724" y="1388" font-size="15" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Etapa de diseño</text>
+<rect x="694" y="1400" width="20" height="16" rx="3" fill="#C55A11"/>
+<text x="724" y="1414" font-size="15" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Lazo de optimización</text>
+<rect x="694" y="1426" width="20" height="16" rx="3" fill="#2E7D32"/>
+<text x="724" y="1440" font-size="15" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Verificación</text>
+<rect x="694" y="1452" width="20" height="16" rx="3" fill="#BF9000"/>
+<text x="724" y="1466" font-size="15" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">Decisión</text>
+<text x="694" y="1496" font-size="14" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Herramientas: QGIS, Python y Excel.</text>
+<text x="694" y="1517" font-size="14" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Modelo: 3GPP TR 38.901 UMa.</text>
+<text x="694" y="1538" font-size="14" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Simulación en rejilla de 25 m;</text>
+<text x="694" y="1559" font-size="14" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">NR Massive MIMO como sector</text>
+<text x="694" y="1580" font-size="14" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">equivalente (limitación declarada).</text></svg>

@@ -1,0 +1,31 @@
+# Entorno virtual y caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos pesados (no subir a Git normal): rasters, capas GIS y copias de seguridad
+*.tif
+*.tiff
+*.gpkg
+*.gpkg-wal
+*.gpkg-shm
+*.zip
+*.7z
+*_respaldo.*
+
+# Proyectos QGIS con rutas locales y copias auxiliares de LaTeX
+*.qgz~
+*.qgs~
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+
+# Sistema
+Thumbs.db
+.DS_Store
+.vscode/

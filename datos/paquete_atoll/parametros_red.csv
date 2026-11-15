@@ -1,0 +1,3 @@
+﻿tecnologia,banda,frec_GHz,ptx_dbm,ganancia_dBi,perdida_feeder_dB,ancho_banda_MHz,RB,SCS_kHz,NF_UE_dB
+LTE,LTE 1800 MHz,1.8,46.0,18.0,0.5,18.0,100,15,7.0
+NR,NR 3.5 GHz C-Band,3.5,53.0,21.0,0.0,98.28,273,30,7.0

@@ -1,0 +1,11 @@
+escenario,m1,m2,m3,rsrp_p5,sinr_p5,sinr_p50,z1,z2,z3
+"Diseno actual (hBS 30 m, sigma 8 dB, foliage 1 dB)",100.0,96.57,93.26,-95.1,-2.6,3.69,95.31,96.77,96.63
+hBS = 25 m (valor por defecto TR 38.901),100.0,96.67,93.29,-95.4,-2.5,4.24,96.67,96.69,96.66
+"sigma = 6 dB (UMa NLOS, TR 38.901)",100.0,98.65,97.79,-95.1,-2.6,3.69,97.63,98.78,98.75
+hBS = 25 m y sigma = 6 dB (todo por defecto 3GPP),100.0,98.67,97.48,-95.4,-2.5,4.24,98.41,98.69,98.73
+sigma = 10 dB (conservador),100.0,93.76,79.66,-95.1,-2.6,3.69,92.4,94.04,93.75
+Foliage 3 dB,100.0,94.59,83.95,-97.1,-2.6,3.69,92.98,94.88,94.64
+Potencia -3 dB en todos los sectores,99.95,93.32,75.98,-98.1,-2.6,3.69,91.51,93.65,93.35
+Sin los +3 dB de Z1 (potencia Z1 -3 dB respecto al actual),100.0,96.02,90.97,-96.1,-2.5,3.76,91.51,96.46,96.63
+"Perdida adicional por clutter (arbolado 3, arbustos 1, cultivo 1 dB; SUPUESTO)",100.0,96.38,92.31,-95.5,-2.6,3.69,95.29,96.67,96.29
+"SINR con la carga media del Excel (LTE 46.6 %, NR 2.5 %)",100.0,96.57,93.26,-95.1,0.7,7.0,95.31,96.77,96.63
