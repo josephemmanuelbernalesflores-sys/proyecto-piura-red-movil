@@ -1,0 +1,357 @@
+%% =====================================================================
+%% PRESENTACION - PROYECTO FINAL DE COMUNICACIONES MOVILES (Grupo 7)
+%% Compilador: pdfLaTeX (compilar DOS veces). Formato 16:9.
+%% IMAGENES (en la raiz o en la carpeta figures/ del proyecto):
+%%   QGIS_FINAL.png, captura_qgis.png,
+%%   mapa_RSRP_LTE.png, mapa_RSRP_NR.png, mapa_SINR_LTE.png, mapa_SINR_NR.png
+%% Si falta alguna imagen se muestra un recuadro de aviso.
+%% =====================================================================
+\documentclass[aspectratio=169,10pt,t]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\IfFileExists{spanish.ldf}{\usepackage[spanish]{babel}}{\usepackage[english]{babel}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+%% ---------- DATOS A COMPLETAR ----------
+\newcommand{\Curso}{Comunicaciones Móviles}
+\newcommand{\Docente}{Ing. José Ericson Ibañez Facundo}
+\newcommand{\Ciclo}{Ciclo X}
+\newcommand{\Fecha}{Noviembre de 2026}
+\newcommand{\RepoURL}{https://github.com/josephemmanuelbernalesflores-sys/proyecto-piura-red-movil}
+\newcommand{\RepoCorto}{github.com/josephemmanuelbernalesflores-sys/proyecto-piura-red-movil}
+
+%% ---------- COLORES ----------
+\definecolor{navy}{HTML}{0B2540}
+\definecolor{azul}{HTML}{1B4965}
+\definecolor{teal}{HTML}{1C7C8C}
+\definecolor{ambar}{HTML}{F2A33A}
+\definecolor{claro}{HTML}{EEF3F8}
+\definecolor{gris}{HTML}{8D99AE}
+\definecolor{grilla}{HTML}{D5DDE6}
+
+\graphicspath{{./}{figures/}}
+
+%% ---------- ESTILO BEAMER ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=azul}
+\setbeamercolor{normal text}{fg=navy}
+\usebeamercolor{normal text}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+
+\setbeamertemplate{frametitle}{%
+  \vskip5mm
+  \usebeamercolor[fg]{frametitle}%
+  {\usebeamerfont{frametitle}\insertframetitle\par}%
+  \vskip1mm}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to\paperwidth{%
+    \hspace{11mm}\color{gris}\fontsize{8}{9}\selectfont Grupo 7 · \Curso · UNP\hfill
+    \insertframenumber\hspace{11mm}}\vskip4mm}
+
+%% ---------- MACROS ----------
+%% imagen con aviso si falta: \img{nombre}{ancho}{alto maximo}
+\newcommand{\img}[3]{%
+  \IfFileExists{#1.png}{\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}{%
+  \IfFileExists{figures/#1.png}{\includegraphics[width=#2,height=#3,keepaspectratio]{figures/#1}}{%
+  \fcolorbox{ambar}{claro}{\parbox[c][#3][c]{\dimexpr#2-2\fboxsep-2\fboxrule}{\centering\small Falta subir\\\texttt{\detokenize{#1}.png}}}}}}
+
+\newcommand{\marco}[1]{\tcbox[colback=white,colframe=grilla,boxrule=0.6pt,arc=1.5mm,boxsep=0pt,left=0pt,right=0pt,top=0pt,bottom=0pt]{#1}}
+
+\newcommand{\stat}[3][teal]{%  numero, etiqueta
+  {\fontsize{22}{24}\selectfont\bfseries\color{#1}#2}\\[-0.5mm]{\normalsize\color{azul}#3}}
+
+\tcbset{card/.style={enhanced,colback=claro,colframe=claro,arc=2.5mm,boxrule=0pt,left=4mm,right=4mm,top=3mm,bottom=3mm,
+  fontupper=\normalsize\raggedright,before skip=0pt,after skip=0pt}}
+\tcbset{cardd/.style={enhanced,colback=navy!85!white,colframe=navy!85!white,arc=2.5mm,boxrule=0pt,left=4mm,right=4mm,top=3mm,bottom=3mm,
+  coltext=white,fontupper=\small}}
+
+\newcommand{\bolita}[1]{\tikz[baseline=(c.base)]\node[circle,fill=teal,text=white,inner sep=0pt,minimum size=6.5mm,font=\bfseries\small] (c) {#1};}
+\newcommand{\ctitulo}[1]{{\bfseries\color{azul}\normalsize #1}\par\vskip1mm}
+
+\newcommand{\punto}[1]{{\color{ambar}\Large$\checkmark$}\hspace{3mm}\parbox[t]{0.86\textwidth}{#1}\par\vskip4mm}
+
+%% marco oscuro: \begin{dframe}{titulo} ... \end{dframe}
+\newenvironment{dframe}[1]{%
+  \setbeamercolor{background canvas}{bg=navy}\setbeamercolor{frametitle}{fg=white}\setbeamercolor{normal text}{fg=white}\usebeamercolor{normal text}%
+  \begin{frame}{#1}\color{white}}{\end{frame}}
+
+\begin{document}
+\ifdefined\decimalpoint\decimalpoint\fi
+
+%% ============ 1. PORTADA ============
+{\setbeamercolor{background canvas}{bg=navy}\setbeamercolor{normal text}{fg=white}\usebeamercolor{normal text}
+\begin{frame}[plain]\color{white}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[teal!35!navy] ([xshift=-58mm]current page.north east) -- (current page.north east) -- (current page.south east) -- ([xshift=-82mm]current page.south east) -- cycle;
+  \node[anchor=center] at ([xshift=44mm,yshift=4mm]current page.center) {\tcbox[colback=white,colframe=white,boxrule=0pt,arc=2mm,boxsep=1mm]{\img{QGIS_FINAL}{54mm}{36mm}}};
+\end{tikzpicture}
+\vspace*{7mm}
+\begin{minipage}[t]{0.55\textwidth}\raggedright
+{\fontsize{19}{23}\selectfont\bfseries Planificación, dimensionamiento y simulación de una red móvil celular\par}
+\vskip3mm
+{\color{ambar}\normalsize 4G LTE 1800 MHz + 5G NR 3.5 GHz\\ Massive MIMO · Piura Metropolitana\par}
+\vskip4mm
+{\bfseries Grupo 7}\\[1mm]
+{\small Segundo Alexander Flores Hernandez\\ Anderson Jaret Díaz Valdiviezo\\ Juan Zapata La Chira\\ Jesús Manuel Santiago Jiménez\\ Joseph Emmanuel Bernales Flores\par}
+\end{minipage}
+\vfill
+\vskip-2mm{\color{gris}\scriptsize Universidad Nacional de Piura · \Curso · \Ciclo\\ Docente: \Docente · \Fecha}
+\end{frame}}
+
+%% ============ 2. OBJETIVO ============
+\begin{frame}{Objetivo y zona de diseño}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\vspace{2mm}
+\stat{90.1\,km$^2$}{zona de diseño de Piura Metropolitana}\\[4mm]
+\stat{$\approx$ 520\,000}{habitantes en el área de diseño}\\[4mm]
+\stat{$\geq$ 95\,\%}{del área con RSRP $\geq -105$ dBm}
+\end{column}
+\begin{column}{0.58\textwidth}
+\centering\vspace{1mm}
+\marco{\img{captura_qgis}{\textwidth}{4.3cm}}\par\vskip1mm 
+{\small\color{azul} Zona de diseño en QGIS (EPSG:32717, malla de 25 m)}\\[2mm]
+\tcbox[colback=teal,colframe=teal,arc=2mm,boxrule=0pt]{\color{white}\bfseries\small Red híbrida: LTE 1800 MHz + NR 3500 MHz}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% ============ 3. METODOLOGIA ============
+\begin{frame}{Metodología de trabajo}
+\centering
+\tikzset{
+  caja/.style={rounded corners=2mm,minimum width=31mm,minimum height=16mm,align=center,inner sep=1.5mm,text=white,font=\normalsize},
+  c1/.style={caja,fill=azul},
+  c2/.style={caja,fill=teal},
+  c3/.style={caja,fill=ambar,text=navy},
+  rombo/.style={diamond,aspect=2.3,fill=ambar!25,draw=ambar,thick,align=center,inner sep=0pt,text=navy,font=\small\bfseries,minimum width=28mm},
+  fl/.style={-{Stealth[length=2.2mm]},thick,color=azul},
+  num/.style={circle,fill=white,text=navy,font=\scriptsize\bfseries,inner sep=0.4pt,minimum size=4.2mm,draw=navy,thin}
+}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % fila 1
+  \node[c1] (a) at (16,2) {\bfseries Datos abiertos\\[-0.5mm]{\footnotesize WorldCover · DEM · OSM}};
+  \node[c1] (b) at (52,2) {\bfseries Zonificación\\[-0.5mm]{\footnotesize Z1 · Z2 · Z3}};
+  \node[c2] (c) at (88,2) {\bfseries Link budget\\[-0.5mm]{\footnotesize Excel · radio de celda}};
+  \node[c2] (d) at (124,2) {\bfseries Malla de sitios\\[-0.5mm]{\footnotesize azimut y tilt iniciales}};
+  % fila 2
+  \node[c2] (e) at (16,-26) {\bfseries Simulación RF\\[-0.5mm]{\footnotesize RSRP · SINR · RSRQ}};
+  \node[rombo] (q) at (52,-26) {¿Cobertura\\$\geq$ 95\,\%?};
+  \node[c3] (o) at (52,-47) {\bfseries Optimización\\[-0.5mm]{\footnotesize tilt · azimut · potencia}};
+  \node[c1] (r) at (91,-26) {\bfseries Plan de radio\\[-0.5mm]{\footnotesize PCI · PRACH · TA}};
+  \node[c1] (k) at (126,-26) {\bfseries KPIs y sensibilidad\\[-0.5mm]{\footnotesize informe final}};
+  \draw[fl] (a) -- (b); \draw[fl] (b) -- (c); \draw[fl] (c) -- (d);
+  \draw[fl] (d.south) -- ++(0,-7) -| (e.north);
+  \draw[fl] (e) -- (q);
+  \draw[fl] (q) -- node[above,font=\footnotesize\bfseries,text=teal,pos=0.45] {Sí} (r);
+  \draw[fl] (r) -- (k);
+  \draw[fl] (q) -- node[right,font=\small\bfseries,text=teal] {No} (o);
+  \draw[fl] (o.west) -| (e.south);
+  \foreach \n/\p in {1/a,2/b,3/c,4/d,5/e,6/r,7/k}{\node[num] at ([xshift=-14mm,yshift=5.5mm]\p.center) {\n};}
+\end{tikzpicture}
+\end{frame}
+
+%% ============ 4. MARCO NORMATIVO ============
+\begin{frame}{Marco normativo y modelo de propagación}
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=4mm,raster row skip=4mm]
+\begin{tcolorbox}[card]\bolita{1}\hspace{2mm}\ctitulo{Modelo 3GPP TR 38.901 UMa}PL = máx(LOS, NLOS$'$), antena a 30 m, sombra $\sigma = 8$ dB.\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{2}\hspace{2mm}\ctitulo{Penetración O2I}Z1: 16.6 dB en LTE y 17.7 dB en NR; $\sigma = 9.13$ dB.\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{3}\hspace{2mm}\ctitulo{Contraste COST-231 Hata}Solo referencia: su rango de validez empieza en 1 km.\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{4}\hspace{2mm}\ctitulo{Cobertura de área}Reudink/Jakes: probabilidad de cobertura con sombra log-normal.\end{tcolorbox}
+\end{tcbraster}
+\vskip2mm
+{\footnotesize\color{azul} Normas: 3GPP TS 36.211 · 36.300 · 38.211 · 38.300 · 23.401 · 23.501 · ITU-R M.2410 · OSIPTEL}
+\end{frame}
+
+%% ============ 5. ZONIFICACION ============
+\begin{frame}{Zonificación del área de diseño}
+\vspace{1mm}
+{\small\color{azul}\bfseries Reparto de los 90.1 km$^2$ de la zona de diseño}\par\vskip2mm
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\esc{0.1475}% cm por km2 (13.3 cm / 90.1 km2)
+  \fill[ambar] (0,0) rectangle (9.2*\esc,0.9);
+  \fill[teal] (9.2*\esc,0) rectangle ({(9.2+46.3)*\esc},0.9);
+  \fill[azul] ({(9.2+46.3)*\esc},0) rectangle (90.1*\esc,0.9);
+  \node[font=\small\bfseries,text=navy] at ({9.2*\esc/2},0.45) {Z1};
+  \node[font=\small\bfseries,text=white] at ({(9.2+46.3/2)*\esc},0.45) {Z2};
+  \node[font=\small\bfseries,text=white] at ({(9.2+46.3+34.6/2)*\esc},0.45) {Z3};
+  \node[font=\small,text=navy,anchor=north] at ({9.2*\esc/2},-0.05) {9.2 km$^2$};
+  \node[font=\small,text=navy,anchor=north] at ({(9.2+46.3/2)*\esc},-0.05) {46.3 km$^2$};
+  \node[font=\small,text=navy,anchor=north] at ({(9.2+46.3+34.6/2)*\esc},-0.05) {34.6 km$^2$};
+\end{tikzpicture}
+\vskip5mm
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=4mm]
+\begin{tcolorbox}[card]\ctitulo{Z1 · crítica}Penetración en interiores (O2I), $\sigma = 9.13$ dB.\end{tcolorbox}
+\begin{tcolorbox}[card]\ctitulo{Z2}Cobertura general, $\sigma = 8$ dB.\end{tcolorbox}
+\begin{tcolorbox}[card]\ctitulo{Z3}Cobertura general, $\sigma = 8$ dB.\end{tcolorbox}
+\end{tcbraster}
+\vskip3mm
+{\footnotesize\color{azul} Zona de cálculo: 196.7 km$^2$ (diseño + 2 km de borde).}
+\end{frame}
+
+%% ============ 6. LINK BUDGET ============
+\begin{frame}{Balance de enlace (Link Budget)}
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=5mm]
+\begin{tcolorbox}[card]
+\tcbox[colback=teal,colframe=teal,arc=2mm,boxrule=0pt,top=0.5mm,bottom=0.5mm]{\color{white}\bfseries\small LTE 1800 MHz}\par\vskip2mm 
+\stat[azul]{126.46 dB}{MAPL en DL (enlace limitante)}\\[2.5mm]
+\stat[azul]{573 m}{radio de celda exterior}\\[2mm]
+{\bfseries\color{teal}\small Interior Z1: 195 m}
+\end{tcolorbox}
+\begin{tcolorbox}[card]
+\tcbox[colback=ambar,colframe=ambar,arc=2mm,boxrule=0pt,top=0.5mm,bottom=0.5mm]{\color{navy}\bfseries\small NR 3500 MHz}\par\vskip2mm 
+\stat[azul]{130.38 dB}{MAPL en UL (enlace limitante)}\\[2.5mm]
+\stat[azul]{514 m}{radio de celda exterior}\\[2mm]
+{\bfseries\color{teal}\small Interior Z1: 164 m}
+\end{tcolorbox}
+\end{tcbraster}
+\end{frame}
+
+%% ============ 7. DIMENSIONAMIENTO ============
+\begin{frame}{Dimensionamiento de sitios}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\begin{minipage}[t]{\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.5}
+\arrayrulecolor{grilla}
+\begin{tabular}{@{}p{4.6cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{1.9cm}@{}}
+\rowcolor{azul}\color{white}\bfseries & \color{white}\bfseries LTE 1800 & \color{white}\bfseries NR 3500\\
+Plan analítico (sitios) & 257 & 334\\ \hline
+Simulación: zona de cálculo & 410 & 533\\ \hline
+\rowcolor{claro}\bfseries De ellos, en zona de diseño & \bfseries 237 & \bfseries 322\\ \hline
+Sectores simulados & 1\,230 & 1\,599\\
+\end{tabular}\end{minipage}
+\end{column}
+\begin{column}{0.34\textwidth}
+\vspace{0pt}\begin{tcolorbox}[cardd]
+{\fontsize{22}{24}\selectfont\bfseries 196.7\,km$^2$}\\[2mm]
+Zona de cálculo: la de diseño más 2 km de borde, para incluir la interferencia de los sitios vecinos.
+\end{tcolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% ============ 8. RSRP ============
+\begin{frame}{Resultados: cobertura RSRP}
+\centering
+\begin{minipage}{0.48\textwidth}\centering\marco{\img{mapa_RSRP_LTE}{\textwidth}{4.5cm}}\par\vskip1mm {\small LTE 1800 · RSRP p5/p50/p95:\\ $-95.1$ / $-88.2$ / $-78.6$ dBm}\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\marco{\img{mapa_RSRP_NR}{\textwidth}{4.5cm}}\par\vskip1mm {\small NR 3500 · RSRP p5/p50/p95:\\ $-92.0$ / $-85.4$ / $-71.8$ dBm}\end{minipage}
+\vfill
+\tcbox[colback=teal,colframe=teal,arc=2mm,boxrule=0pt]{\color{white}\bfseries\small Área con RSRP $\geq -105$ dBm:\; LTE 96.6\,\% \;·\; NR 98.4\,\%}
+\vskip1mm
+\end{frame}
+
+%% ============ 9. SINR ============
+\begin{frame}{Resultados: calidad de señal (SINR)}
+\centering
+\begin{minipage}{0.48\textwidth}\centering\marco{\img{mapa_SINR_LTE}{\textwidth}{4.5cm}}\par\vskip1mm {\small LTE 1800 · SINR p5 $= -2.6$ dB}\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\marco{\img{mapa_SINR_NR}{\textwidth}{4.5cm}}\par\vskip1mm {\small NR 3500 · SINR p5 $= -3.1$ dB}\end{minipage}
+\vfill
+\tcbox[colback=claro,colframe=claro,arc=2mm,boxrule=0pt]{\small Escenario más exigente: todos los sitios transmitiendo a carga completa}
+\vskip1mm
+\end{frame}
+
+%% ============ 10. OPTIMIZACION ============
+\begin{frame}{Optimización por etapas}
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\vspace{2mm}
+\bolita{1}\hspace{2mm}Tilt en Z1\\[3.5mm]
+\bolita{2}\hspace{2mm}Tilt en el resto de la zona\\[3.5mm]
+\bolita{3}\hspace{2mm}Rotación de azimut de $30^\circ$\\[3.5mm]
+\bolita{4}\hspace{2mm}\parbox[t]{0.75\linewidth}{$+3$ dB de potencia en Z1 (supuesto)}
+\end{column}
+\begin{column}{0.62\textwidth}
+\centering
+{\small\bfseries\color{azul} Cobertura RSRP $\geq -105$ dBm (\%)}\\[1mm]
+\begin{tikzpicture}[x=0.9cm,y=0.26cm]
+  % eje 85..100
+  \foreach \v in {85,90,95,100}{\draw[grilla] (-0.2,\v-85) -- (8.4,\v-85); \node[anchor=east,font=\scriptsize,text=gris] at (-0.25,\v-85) {\v};}
+  \draw[ambar,dashed,thick] (-0.2,10) -- (8.4,10);
+  \foreach \x/\a/\d/\n in {1/94.87/96.57/{LTE total},3.1/91.2/95.3/{LTE Z1},5.2/97.31/98.38/{NR total},7.3/95.0/98.1/{NR Z1}}{
+    \fill[gris] (\x-0.7,0) rectangle (\x-0.05,\a-85);
+    \fill[teal] (\x+0.05,0) rectangle (\x+0.7,\d-85);
+    \node[font=\scriptsize,anchor=south,text=navy] at (\x-0.375,\a-85) {\pgfmathprintnumber[fixed,precision=1]{\a}};
+    \node[font=\scriptsize,anchor=south,text=navy] at (\x+0.375,\d-85) {\pgfmathprintnumber[fixed,precision=1]{\d}};
+    \node[font=\scriptsize,anchor=north,text=navy] at (\x,-0.15) {\n};
+  }
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{azul} \textcolor{gris}{$\blacksquare$} Antes \quad \textcolor{teal}{$\blacksquare$} Después \quad \textcolor{ambar}{-\,-\,-} meta 95\,\% \quad (eje desde 85\,\%)}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% ============ 11. PLAN DE RADIO ============
+\begin{frame}{Plan de parámetros de radio}
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=4mm,raster row skip=4mm]
+\begin{tcolorbox}[card]\bolita{1}\hspace{2mm}\ctitulo{PCI sin conflictos}0 colisiones y 0 confusiones en LTE y NR (coloreo SAT, PCI $= 3N_{ID}^{(1)} + N_{ID}^{(2)}$).\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{2}\hspace{2mm}\ctitulo{PRACH}LTE: Ncs 13. NR: Ncs 46 con 22 raíces (supuesto de diseño).\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{3}\hspace{2mm}\ctitulo{Tracking Areas}LTE: 9 TA. NR: 12 TA, agrupadas con k-means.\end{tcolorbox}
+\begin{tcolorbox}[card]\bolita{4}\hspace{2mm}\ctitulo{Haces en NR}8 haces SSB por sector (4$\times$4, 21 dBi) para aproximar Massive MIMO.\end{tcolorbox}
+\end{tcbraster}
+\end{frame}
+
+%% ============ 12. SENSIBILIDAD ============
+\begin{frame}{Sensibilidad: robustez de LTE}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\centering
+{\small\bfseries\color{azul} Cobertura LTE, RSRP $\geq -105$ dBm (\%)}\\[1mm]
+\begin{tikzpicture}[x=1cm,y=0.26cm]
+  \foreach \v in {85,90,95,100}{\draw[grilla] (-0.2,\v-85) -- (7.2,\v-85); \node[anchor=east,font=\scriptsize,text=gris] at (-0.25,\v-85) {\v};}
+  \draw[ambar,dashed,thick] (-0.2,10) -- (7.2,10);
+  \node[anchor=south east,font=\scriptsize,text=ambar!70!black] at (7.2,10.1) {meta 95\,\%};
+  \foreach \x/\v/\n in {0.9/96.57/{Base},2.6/93.76/{$\sigma{=}10$ dB},4.3/94.59/{Foliage 3 dB},6.0/93.32/{$-3$ dB pot.}}{
+    \fill[teal] (\x-0.55,0) rectangle (\x+0.55,\v-85);
+    \node[font=\scriptsize,anchor=south,text=navy] at (\x,\v-85) {\pgfmathprintnumber[fixed,precision=1]{\v}};
+    \node[font=\scriptsize,anchor=north,text=navy] at (\x,-0.15) {\n};
+  }
+\end{tikzpicture}\\[1mm]
+{\scriptsize\color{azul} Eje vertical desde 85\,\%}
+\end{column}
+\begin{column}{0.36\textwidth}
+\vspace{4mm}
+{\bfseries Meta: 95\,\% del área.}\\[3mm]
+Con $\sigma = 10$ dB, foliage de 3 dB o $-3$ dB de potencia, LTE baja a 93--95\,\%.\\[3mm]
+LTE es la capa con menor margen; NR conserva holgura (98.4\,\%).
+\end{column}
+\end{columns}
+\end{frame}
+
+%% ============ 13. CONCLUSIONES ============
+\begin{dframe}{Conclusiones}
+\vspace{2mm}
+\punto{Cobertura cumple la meta: LTE 96.6\,\% y NR 98.4\,\% del área con RSRP $\geq -105$ dBm.}
+\punto{La optimización por etapas mejoró LTE en 1.7 puntos y NR en 1.1 puntos.}
+\punto{Plan de radio sin colisiones ni confusiones de PCI; 9 TA en LTE y 12 en NR.}
+\punto{Flujo 100\,\% reproducible con QGIS, Python y Excel; código abierto en GitHub.}
+\vfill
+{\color{ambar}\small Trabajo futuro: calibrar con drive test y modelar MU-MIMO en NR.}
+\end{dframe}
+
+%% ============ 14. GRACIAS ============
+{\setbeamercolor{background canvas}{bg=navy}\setbeamercolor{normal text}{fg=white}\usebeamercolor{normal text}
+\begin{frame}[plain]\color{white}
+\vspace*{14mm}
+{\fontsize{44}{48}\selectfont\bfseries Gracias\par}
+\vskip3mm
+{\color{ambar}\fontsize{24}{26}\selectfont ¿Preguntas?\par}
+\vskip10mm
+{\large\href{\RepoURL}{\color{white}\underline{\RepoCorto}}\par}
+\vskip3mm
+{\color{gris}\small Grupo 7 · \Curso · Universidad Nacional de Piura}
+\end{frame}}
+
+\end{document}

@@ -1,5 +1,5 @@
 """34_anexo_latex.py  -- se ejecuta en VS Code (terminal), carpeta E:\\proyecto_piura.
-Lee datos\\paquete_atoll\\LTE_transmisores.csv y NR_transmisores.csv (los crea 33_paquete_atoll.py)
+Lee datos\\exportacion\\LTE_transmisores.csv y NR_transmisores.csv (los crea 33_exportar_datos.py)
 y escribe informe\\anexo_LTE.tex y informe\\anexo_NR.tex: tablas LaTeX (muestra de N sitios repartidos en la zona de diseno)
 para el Anexo B del informe. No modifica nada existente. Uso:  python .\\34_anexo_latex.py   (opcional: N sitios = 8)"""
 import os, sys
@@ -21,9 +21,9 @@ def ent(v):
     except Exception:
         return "--"
 for tech, nombre in (("LTE", "LTE 1800 MHz"), ("NR", "NR 3.5 GHz")):
-    f = os.path.join(D, "paquete_atoll", "%s_transmisores.csv" % tech)
+    f = os.path.join(D, "exportacion", "%s_transmisores.csv" % tech)
     if not os.path.exists(f):
-        print("falta", f, "-> ejecuta antes 33_paquete_atoll.py"); continue
+        print("falta", f, "-> ejecuta antes 33_exportar_datos.py"); continue
     t = pd.read_csv(f)
     falt = [c for c in ("nombre_sitio", "sector", "x_utm", "y_utm", "azimut_deg", "PCI") if c not in t.columns]
     if falt:
