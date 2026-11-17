@@ -1,11 +1,11 @@
-"""33_paquete_atoll.py  -- se ejecuta en VS Code (terminal).
-Arma la carpeta datos\\paquete_atoll\\ con TODO lo necesario para que el proyecto en Atoll use los mismos sitios y la misma zona:
+"""33_exportar_datos.py  -- se ejecuta en VS Code (terminal).
+Arma la carpeta datos\\exportacion\\ con todo lo necesario para reutilizar los mismos sitios y la misma zona en otras herramientas (GIS, simuladores):
   sitios y transmisores (CSV, coordenadas UTM 17S y lon/lat), parametros de red, zonas (shapefile), DEM y clutter (GeoTIFF) y un LEEME.
-No modifica nada de lo existente. Los nombres de columnas de importacion de Atoll NO se verificaron: el amigo debe mapear las columnas al importar."""
+No modifica nada de lo existente. Al importar en otra herramienta, hay que mapear las columnas y revisar unidades y sistema de coordenadas."""
 import os, shutil
 import numpy as np, pandas as pd, rasterio
 D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
-OUT = os.path.join(D, "paquete_atoll"); os.makedirs(os.path.join(OUT, "zonas"), exist_ok=True); os.makedirs(os.path.join(OUT, "raster"), exist_ok=True)
+OUT = os.path.join(D, "exportacion"); os.makedirs(os.path.join(OUT, "zonas"), exist_ok=True); os.makedirs(os.path.join(OUT, "raster"), exist_ok=True)
 try:
     from pyproj import Transformer
     tr = Transformer.from_crs("EPSG:32717", "EPSG:4326", always_xy=True)
@@ -71,8 +71,8 @@ for r in ("dem_calculo_utm25.tif", "clutter_utm25.tif"):
         shutil.copy(os.path.join(D, r), os.path.join(OUT, "raster", r))
 pd.DataFrame([(10, "Arbolado"), (20, "Arbustos"), (30, "Pastizal"), (40, "Cultivos"), (50, "Construido"), (60, "Suelo desnudo / arido"), (70, "Nieve y hielo"), (80, "Agua"), (90, "Humedal herbaceo"), (95, "Manglar"), (100, "Musgo y liquen")],
              columns=["codigo_ESA_WorldCover", "clase"]).to_csv(os.path.join(OUT, "raster", "clutter_clases.csv"), index=False, encoding="utf-8-sig")
-LEEME = """PAQUETE PARA ATOLL - Piura Metropolitana (LTE 1800 MHz + NR 3.5 GHz)
-==================================================================
+LEEME = """DATOS EXPORTADOS - Piura Metropolitana (LTE 1800 MHz + NR 3.5 GHz)
+=================================================================
 Sistema de coordenadas de TODO el paquete: WGS84 / UTM zona 17 Sur (EPSG:32717). Las tablas traen tambien lon/lat (EPSG:4326).
 Resolucion de los rasters: 25 m.
 
@@ -86,7 +86,7 @@ CONTENIDO
   raster\\dem_calculo_utm25.tif                  DSM Copernicus GLO-30 remuestreado a 25 m (incluye edificios)
   raster\\clutter_utm25.tif + clutter_clases.csv ESA WorldCover 2021 a 25 m (codigos de clase)
 
-PARAMETROS DE LA SIMULACION EN PYTHON (para que Atoll y la simulacion GIS sean comparables)
+PARAMETROS DE LA SIMULACION EN PYTHON (para reproducir o contrastar los resultados)
   Modelo de propagacion: 3GPP TR 38.901 UMa (LOS/NLOS, se toma la mayor perdida), validez 10 m - 5 km. Altura de usuario 1.5 m. Antenas a 30 m.
   Perdida O2I (solo Z1): LTE 16.647 dB, NR 17.698 dB. Foliage: 1 dB en toda la zona. Sombra log-normal: sigma 8 dB (Z1: 9.13 dB).
   Umbral de cobertura: RSRP >= -105 dBm. Metrica principal: cobertura de area con sombra >= 95 %.
@@ -94,10 +94,9 @@ PARAMETROS DE LA SIMULACION EN PYTHON (para que Atoll y la simulacion GIS sean c
   Interferencia: SINR con carga completa (pesimista); carga del Excel LTE 46.6 %, NR 2.5 %.
   Optimizacion aplicada: rotacion de azimut +30 grados, tilt Z1 -2 (LTE) / +2 (NR), +3 dB de potencia en Z1 (SUPUESTO).
 
-RESULTADOS DE REFERENCIA DE LA SIMULACION GIS (para contrastar): ver hojas Optimizacion_GIS y Plan_Radio_GIS del Excel v4.
+RESULTADOS DE REFERENCIA DE LA SIMULACION GIS (para contrastar): ver hojas Optimizacion_GIS y Plan_Radio_GIS del Excel v5.
 
-AVISO: los nombres de columnas y el procedimiento de importacion en Atoll NO se verificaron. Mapea las columnas al importar y revisa
-las unidades (Atoll maneja el tilt electrico por antena) y el sistema de coordenadas del proyecto.
+NOTA: al importar estas tablas en otra herramienta, mapea las columnas y revisa las unidades (tilt electrico, potencia) y el sistema de coordenadas.
 """
 open(os.path.join(OUT, "LEEME.txt"), "w", encoding="utf-8").write(LEEME)
 print("Paquete listo en:", OUT)

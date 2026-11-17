@@ -1,5 +1,5 @@
 """30_informe_cobertura.py LTE|NR
-Informe de prediccion tipo Atoll: area por rango de RSRP / SINR (tabla CSV + histograma) y mapa de MEJOR SERVIDOR por sector.
+Informe de prediccion: area por rango de RSRP / SINR (tabla CSV + histograma) y mapa de MEJOR SERVIDOR por sector.
 Lee rsrp_/sinr_/servidor_<TECH>.tif y sectores_<TECH>.csv. Escribe informe_cobertura_<TECH>.csv y mapas\\mapa_servidor_<TECH>.png, hist_<TECH>.png"""
 import os, sys
 import numpy as np, pandas as pd, rasterio

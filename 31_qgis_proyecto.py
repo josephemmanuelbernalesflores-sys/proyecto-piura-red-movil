@@ -1,5 +1,5 @@
 # 31_qgis_proyecto.py  -- se ejecuta DENTRO de QGIS (consola de Python), no en VS Code.
-# Construye un proyecto limpio "piura_final.qgz" con las capas finales y estilos tipo Atoll.
+# Construye un proyecto limpio "piura_final.qgz" con las capas finales y estilos propios.
 # NO lo pude probar (no tengo QGIS aqui): cada capa se carga con try/except y al final imprime que cargo y que fallo.
 import os
 from qgis.core import (QgsProject, QgsVectorLayer, QgsRasterLayer, QgsCoordinateReferenceSystem, QgsFillSymbol,

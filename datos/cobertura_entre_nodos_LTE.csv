@@ -1,0 +1,19 @@
+﻿indicador,valor,unidad
+Area de diseno,90.13,km2
+"Cobertura con al menos 1 sitio (RSRP >= -105 dBm, sin sombra)",100.0,% del area
+Cobertura con al menos 2 sitios distintos,99.78,% del area
+Cobertura con al menos 3 sitios distintos,93.72,% del area
+Cobertura con exactamente 1 sitio,0.22,% del area
+Zona de frontera: mejor y segundo sitio a menos de 3 dB (con mejor >= -105 dBm),19.33,% del area
+Zona de frontera: mejor y segundo sitio a menos de 6 dB (con mejor >= -105 dBm),36.44,% del area
+Solape util de traspaso: segundo sitio >= -105 dBm y a menos de 6 dB del mejor,36.43,% del area
+"Diferencia mejor - segundo sitio, mediana",8.62,dB
+Z1: cobertura con al menos 2 sitios,99.1,% de la zona
+Z2: cobertura con al menos 2 sitios,99.9,% de la zona
+Z3: cobertura con al menos 2 sitios,99.8,% de la zona
+Sitios en la zona de diseno,237.0,sitios
+"Distancia al sitio vecino mas cercano, mediana",292.38,m
+"Distancia al sitio vecino mas cercano, percentil 5",292.3,m
+"Distancia al sitio vecino mas cercano, percentil 95",851.8,m
+Densidad de sitios,2.63,sitios/km2
+ISD hexagonal equivalente = sqrt(2 / (sqrt(3) * densidad)),662.67,m
