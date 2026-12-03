@@ -1,0 +1,6 @@
+tecnologia,modelo,dcor_m,N,analitica,media,desv,p2_5,p97_5,prob_ge_95
+LTE,independiente,0.0,300,97.626,97.625,0.038,97.544,97.702,1.0
+LTE,correlacionada,25.0,300,97.626,97.63,0.045,97.549,97.714,1.0
+LTE,correlacionada,50.0,300,97.626,97.629,0.086,97.467,97.8,1.0
+LTE,correlacionada,100.0,300,97.626,97.628,0.169,97.296,97.966,1.0
+LTE,correlacionada,200.0,300,97.626,97.601,0.328,96.9,98.202,1.0

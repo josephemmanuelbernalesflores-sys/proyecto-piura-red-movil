@@ -1,0 +1,6 @@
+tecnologia,modelo,dcor_m,N,analitica,media,desv,p2_5,p97_5,prob_ge_95
+NR,independiente,0.0,300,98.586,98.585,0.031,98.523,98.642,1.0
+NR,correlacionada,25.0,300,98.586,98.591,0.032,98.527,98.651,1.0
+NR,correlacionada,50.0,300,98.586,98.59,0.064,98.459,98.723,1.0
+NR,correlacionada,100.0,300,98.586,98.589,0.121,98.337,98.798,1.0
+NR,correlacionada,200.0,300,98.586,98.569,0.223,98.132,98.99,1.0
