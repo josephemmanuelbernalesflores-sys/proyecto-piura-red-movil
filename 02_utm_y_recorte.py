@@ -4,8 +4,11 @@ import rasterio
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 from rasterio.mask import mask
 import geopandas as gpd
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-BASE = Path(r"E:\proyecto_piura")
+BASE = Path(_BASE)
 SRC  = BASE / "datos" / "worldcover_piura.tif"
 UTM  = BASE / "datos" / "worldcover_piura_utm.tif"
 CLIP = BASE / "datos" / "worldcover_zona_utm.tif"

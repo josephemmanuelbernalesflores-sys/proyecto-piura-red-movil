@@ -3,11 +3,14 @@ import numpy as np
 import pandas as pd
 import rasterio
 from scipy.cluster.vq import kmeans2
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 2:
     sys.exit("Uso: python 26_parametros_radio.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 # ---- SUPUESTOS (confirmar contra el Excel, hojas PCI_PRACH y Plan_*) ----
 CFG = {"LTE": dict(NPCI=504, NGRP=838, KSOFT=6, NTA=9),    # PRACH LTE: 1 raiz por celda (Ncs 13)
        "NR":  dict(NPCI=1008, NGRP=6, KSOFT=4, NTA=12)}[TECH]  # PRACH NR: 138 raices / 22 por celda = 6 grupos

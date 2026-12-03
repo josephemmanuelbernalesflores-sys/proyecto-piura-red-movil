@@ -4,7 +4,10 @@ Arma la carpeta datos\\exportacion\\ con todo lo necesario para reutilizar los m
 No modifica nada de lo existente. Al importar en otra herramienta, hay que mapear las columnas y revisar unidades y sistema de coordenadas."""
 import os, shutil
 import numpy as np, pandas as pd, rasterio
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
+D = os.environ.get("PIURA_DATOS", _DATOS)
 OUT = os.path.join(D, "exportacion"); os.makedirs(os.path.join(OUT, "zonas"), exist_ok=True); os.makedirs(os.path.join(OUT, "raster"), exist_ok=True)
 try:
     from pyproj import Transformer

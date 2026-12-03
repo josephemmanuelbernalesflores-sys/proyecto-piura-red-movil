@@ -7,8 +7,11 @@ import geopandas as gpd
 from scipy import ndimage as ndi
 from rasterio.features import shapes
 from shapely.geometry import shape
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-D = r"E:\proyecto_piura\datos"
+D = _DATOS
 PX = 25.0
 PIX_KM2 = (PX / 1000.0) ** 2
 
@@ -19,7 +22,7 @@ T3 = 0.35    # Z3 periurbano: fracción construida en la ventana < T3
 MIN_Z1_KM2 = 1.0  # se descartan manchas de Z1 menores a esto
 
 # ---- 1) Leer el Excel (solo lectura) ----
-archivos = sorted(glob.glob(r"E:\proyecto_piura\Planificacion_LinkBudget*.xlsx"))
+archivos = sorted(glob.glob(_os.path.join(_BASE, "Planificacion_LinkBudget*.xlsx")))
 print("Excel encontrados:", archivos)
 if archivos:
     ruta_x = [a for a in archivos if "v2" in a.lower()] or archivos

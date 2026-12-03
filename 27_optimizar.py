@@ -7,10 +7,13 @@ Guarda: optimizacion_<TECH>.csv (todos los escenarios), sectores_<TECH>_base.csv
 Despues de este script hay que volver a correr 23, 24, 25 y 26."""
 import os, sys, subprocess, shutil, csv, time
 import pandas as pd
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 if len(sys.argv) < 2:
     sys.exit("Uso: python 27_optimizar.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.join(AQUI, "23_rsrp.py")
 base_csv = os.path.join(D, "sectores_%s_base.csv" % TECH)

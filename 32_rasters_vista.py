@@ -3,7 +3,10 @@ Recorta rsrp/sinr/rsrq/thr de LTE y NR a la ZONA DE DISENO (90 km2) y los guarda
 No modifica los .tif originales."""
 import os
 import numpy as np, rasterio
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
+D = os.environ.get("PIURA_DATOS", _DATOS)
 os.makedirs(os.path.join(D, "vista"), exist_ok=True)
 with rasterio.open(os.path.join(D, "mascara_diseno_25.tif")) as m:
     msk = m.read(1) > 0

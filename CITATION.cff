@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo con los datos siguientes."
+title: "Red móvil 4G LTE + 5G NR para Piura Metropolitana: planificación y simulación de cobertura"
+type: software
+authors:
+  - family-names: "Flores Hernandez"
+    given-names: "Segundo Alexander"
+  - family-names: "Díaz Valdiviezo"
+    given-names: "Anderson Jaret"
+  - family-names: "Zapata La Chira"
+    given-names: "Juan"
+  - family-names: "Santiago Jiménez"
+    given-names: "Jesús Manuel"
+  - family-names: "Bernales Flores"
+    given-names: "Joseph Emmanuel"
+repository-code: "https://github.com/josephemmanuelbernalesflores-sys/proyecto-piura-red-movil"
+abstract: "Diseño de una red híbrida LTE 1800 MHz + NR 3.5 GHz para Piura Metropolitana: balance de enlace, simulación de RSRP/SINR por píxel, plan de radio y sensibilidad. Curso Comunicaciones Móviles, Universidad Nacional de Piura (Grupo 7)."
+keywords: [LTE, 5G NR, planificación celular, 3GPP TR 38.901, Piura, QGIS]

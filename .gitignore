@@ -29,3 +29,10 @@ __pycache__/
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Archivos auxiliares de GDAL/QGIS, copias de respaldo y salidas de consola
+*.aux.xml
+*.bak
+salida*.txt
+*.qgz
+!piura_final.qgz

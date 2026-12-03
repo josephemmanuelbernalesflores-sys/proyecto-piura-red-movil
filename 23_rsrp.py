@@ -2,11 +2,14 @@ import os, sys, time
 import numpy as np
 import pandas as pd
 import rasterio
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 2:
     sys.exit("Uso: python 23_rsrp.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 
 # ---------------- PARAMETROS (tomados del Excel v3: Entradas, LinkBudget_LTE/NR, Zonas) ----------------
 P = {

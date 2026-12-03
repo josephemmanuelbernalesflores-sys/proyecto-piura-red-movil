@@ -5,10 +5,13 @@ import geopandas as gpd
 from rasterio.transform import from_origin
 from rasterio.warp import reproject, Resampling
 from rasterio.features import rasterize
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-ruta_urb = r"E:\proyecto_piura\datos\zona_urbana_piura.gpkg"
-ruta_wc = r"E:\proyecto_piura\datos\worldcover_piura_utm.tif"
-ruta_json = r"E:\proyecto_piura\datos\malla_calculo.json"
+ruta_urb = _os.path.join(_DATOS, "zona_urbana_piura.gpkg")
+ruta_wc = _os.path.join(_DATOS, "worldcover_piura_utm.tif")
+ruta_json = _os.path.join(_DATOS, "malla_calculo.json")
 
 with open(ruta_json) as f:
     m = json.load(f)
@@ -61,6 +64,6 @@ def guardar(ruta, arr, dtype):
         dst.write(arr.astype(dtype), 1)
     print("Guardado:", ruta)
 
-guardar(r"E:\proyecto_piura\datos\clutter_utm25.tif", clutter, "uint8")
-guardar(r"E:\proyecto_piura\datos\mascara_diseno_25.tif", mask_dis, "uint8")
-guardar(r"E:\proyecto_piura\datos\mascara_calculo_25.tif", mask_calc, "uint8")
+guardar(_os.path.join(_DATOS, "clutter_utm25.tif"), clutter, "uint8")
+guardar(_os.path.join(_DATOS, "mascara_diseno_25.tif"), mask_dis, "uint8")
+guardar(_os.path.join(_DATOS, "mascara_calculo_25.tif"), mask_calc, "uint8")

@@ -6,9 +6,12 @@ import numpy as np, pandas as pd, rasterio
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.special import ndtr
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 if len(sys.argv) < 2: sys.exit("Uso: python 28_comparar.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 rd = lambda n: rasterio.open(os.path.join(D, n)).read(1)
 msk = rd("mascara_diseno_25.tif") > 0; zon = rd("zonas_auto_25.tif")
 SG = {1: float(np.hypot(8, 4.4)), 2: 8.0, 3: 8.0}; UMB = -105.0

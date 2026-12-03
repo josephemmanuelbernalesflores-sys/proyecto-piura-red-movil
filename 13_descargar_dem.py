@@ -2,10 +2,13 @@ import math
 import urllib.request
 import urllib.error
 import geopandas as gpd
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 BUCKET = "https://copernicus-dem-30m.s3.amazonaws.com"
-ruta_urb = r"E:\proyecto_piura\datos\zona_urbana_piura.gpkg"
-salida = r"E:\proyecto_piura\datos"
+ruta_urb = _os.path.join(_DATOS, "zona_urbana_piura.gpkg")
+salida = _DATOS
 
 # 1) Caja de cálculo en lon/lat
 calc = gpd.read_file(ruta_urb, layer="calculo_2km").to_crs(4326)

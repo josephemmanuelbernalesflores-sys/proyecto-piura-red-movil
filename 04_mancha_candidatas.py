@@ -5,8 +5,11 @@ import geopandas as gpd
 from rasterio.features import shapes
 from scipy import ndimage as ndi
 from shapely.geometry import shape
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-BASE = Path(r"E:\proyecto_piura")
+BASE = Path(_BASE)
 CLIP = BASE / "datos" / "worldcover_zona_utm.tif"
 OUT = BASE / "datos" / "mancha_urbana_candidatas.gpkg"
 PX_KM2 = 0.0001          # 1 píxel = 10 m x 10 m = 0.0001 km²

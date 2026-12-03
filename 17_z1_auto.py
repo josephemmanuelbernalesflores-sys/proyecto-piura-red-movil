@@ -4,8 +4,11 @@ import geopandas as gpd
 from scipy import ndimage as ndi
 from rasterio.features import shapes
 from shapely.geometry import shape
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-D = r"E:\proyecto_piura\datos"
+D = _DATOS
 PX = 25.0
 PIX_KM2 = (PX / 1000.0) ** 2
 

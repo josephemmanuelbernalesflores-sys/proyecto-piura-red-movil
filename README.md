@@ -28,9 +28,10 @@ Docente: Ing. José Ericson Ibañez Facundo · **Grupo 7**
 7. [Scripts](#scripts)
 8. [Datos y herramientas](#datos-y-herramientas)
 9. [Cómo reproducir](#cómo-reproducir)
-10. [Supuestos y alcance del modelo](#supuestos-y-alcance-del-modelo)
-11. [Equipo](#equipo)
-12. [Referencias](#referencias)
+10. [Alcance y supuestos de diseño](#alcance-y-supuestos-de-diseño)
+11. [Trabajo futuro](#trabajo-futuro)
+12. [Equipo](#equipo)
+13. [Referencias](#referencias)
 
 ## Resumen
 
@@ -178,7 +179,7 @@ python 35_cobertura_entre_nodos.py NR
 | Resultados | `30`, `31`, `32`, `33`, `34` | Informe de cobertura, proyecto QGIS, exportación y anexo |
 | Cobertura entre nodos | `35` | Multiplicidad, zona de frontera y distancia entre sitios |
 
-El **Excel** (`Planificacion_LinkBudget_Proyecto_Final_v5.xlsx`) contiene el balance de enlace con fórmulas, las hojas de simulación y optimización, el plan de radio, la auditoría de verificaciones y la hoja `Limitaciones` con los supuestos del modelo.
+El **Excel** (`Planificacion_LinkBudget_Proyecto_Final_v5.xlsx`) contiene el balance de enlace con fórmulas, las hojas de simulación y optimización, el plan de radio, la auditoría de verificaciones y la hoja de supuestos declarados del modelo.
 
 ## Datos y herramientas
 
@@ -192,13 +193,25 @@ El **Excel** (`Planificacion_LinkBudget_Proyecto_Final_v5.xlsx`) contiene el bal
 
 ## Cómo reproducir
 
-1. Crear un entorno de Python e instalar los paquetes de la tabla anterior (`pip install …`).
-2. Colocar los datos de entrada en `datos/`. Los rasters (`.tif`) y capas `.gpkg` **no están en el repositorio** por su tamaño; se regeneran con los scripts `01`–`22`.
-3. Ejecutar en orden: `23_rsrp.py`, `24_mapas.py`, `25_rsrq_thr.py`, `26_parametros_radio.py` y `27_optimizar.py`; repetir 23–26 con el resultado de la optimización y luego ejecutar `28`–`30` y `35`.
+1. Crear y activar un entorno virtual de Python 3.11 e instalar las dependencias:
 
-Los scripts se ejecutaron en Windows (PowerShell) desde la carpeta del proyecto. La ruta por defecto (`E:\proyecto_piura\datos`) se cambia con la variable de entorno `PIURA_DATOS`.
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
 
-## Supuestos y alcance del modelo
+2. Regenerar los datos pesados. Los rasters (`.tif`) y capas `.gpkg` **no están en el repositorio** por su tamaño. Se obtienen ejecutando los scripts `01`–`22` (descargan ESA WorldCover 2021 y Copernicus GLO-30 y los remuestrean a 25 m en EPSG:32717) y quedan en `datos/`.
+3. Ejecutar la simulación con el script maestro:
+
+   ```powershell
+   python run_all.py --lista      # muestra los pasos
+   python run_all.py --todo       # 23-26, optimización 27, repetición 23-26 y luego 28-30 y 35
+   ```
+
+Todas las rutas son relativas a la carpeta del repositorio. Se pueden cambiar con las variables de entorno `PIURA_BASE` (carpeta del proyecto) y `PIURA_DATOS` (carpeta de datos). La semilla aleatoria del plan de radio está fija (`seed = 1` en `26_parametros_radio.py`).
+
+## Alcance y supuestos de diseño
 
 **Enfoque de modelado**
 - Propagación estadística según 3GPP TR 38.901 UMa, el modelo de referencia para planificación a nivel de ciudad. El DEM y el uso del suelo definen las zonas Z1/Z2/Z3 y la revisión de sitios.
@@ -209,10 +222,10 @@ Los scripts se ejecutaron en Windows (PowerShell) desde la carpeta del proyecto.
 - El análisis de sensibilidad (σ = 10 dB, foliage de 3 dB, −3 dB de potencia) mantiene la cobertura de LTE entre 93.3 % y 94.6 %; los resultados de LTE y NR están en `datos/sensibilidad_*.csv`.
 - El plan de radio fue verificado por script: 0 colisiones y 0 confusiones de PCI en LTE y NR.
 
-**Líneas de trabajo futuro**
+## Trabajo futuro
 - Calibrar el modelo con mediciones de drive test en Piura.
 - Incorporar MU-MIMO y beamforming dinámico en NR.
-- Contrastar con las especificaciones 3GPP la regla mod 4 de NR, el Ncs y los grupos PRACH, y el número máximo de SSB.
+- Contrastar con las tablas de TS 38.211 la regla mod 4 de NR, el Ncs y los grupos PRACH, y el número máximo de SSB.
 - Modelar la pérdida por clutter por píxel a partir del uso del suelo.
 
 ## Equipo

@@ -5,12 +5,15 @@ import rasterio
 from rasterio.transform import xy, rowcol
 from shapely.geometry import Point
 from pyproj import Transformer
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 3:
-    sys.exit("Uso: python 21b_mover_sitios_agua.py LTE|NR id1 id2 ...")
+    sys.exit("Uso: python 21_mover_sitios_agua.py LTE|NR id1 id2 ...")
 TECH = sys.argv[1].upper()
 IDS = [int(a) for a in sys.argv[2:]]
-D = r"E:\proyecto_piura\datos"
+D = _DATOS
 GPKG = os.path.join(D, "sitios_%s_ajustado.gpkg" % TECH)
 CSV = os.path.join(D, "sitios_%s_ajustado.csv" % TECH)
 TIF = os.path.join(D, "clutter_utm25.tif")

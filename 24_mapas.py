@@ -7,11 +7,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 from matplotlib.patches import Rectangle
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 2:
     sys.exit("Uso: python 24_mapas.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 OUT = os.path.join(D, "mapas"); os.makedirs(OUT, exist_ok=True)
 UMBRAL = -105.0
 

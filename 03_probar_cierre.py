@@ -2,8 +2,11 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from scipy import ndimage as ndi
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-BASE = Path(r"E:\proyecto_piura")
+BASE = Path(_BASE)
 CLIP = BASE / "datos" / "worldcover_zona_utm.tif"
 PX_KM2 = 0.0001          # 1 píxel = 10 m x 10 m = 100 m² = 0.0001 km²
 MIN_ISLA_KM2 = 1.0       # manchas menores a esto se descartan (caseríos)

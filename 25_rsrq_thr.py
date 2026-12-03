@@ -1,11 +1,14 @@
 import os, sys
 import numpy as np
 import rasterio
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 2:
     sys.exit("Uso: python 25_rsrq_thr.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 # ---- SUPUESTOS (declararlos en el informe) ----
 CFG = {"LTE": dict(NRB=100, SCS=15e3, ETA=0.6, CAP=4.4),   # 20 MHz, 64QAM aprox
        "NR":  dict(NRB=273, SCS=30e3, ETA=0.6, CAP=7.4)}[TECH]  # 100 MHz, 256QAM aprox

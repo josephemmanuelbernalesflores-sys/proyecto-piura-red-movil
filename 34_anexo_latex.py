@@ -4,8 +4,11 @@ y escribe informe\\anexo_LTE.tex y informe\\anexo_NR.tex: tablas LaTeX (muestra 
 para el Anexo B del informe. No modifica nada existente. Uso:  python .\\34_anexo_latex.py   (opcional: N sitios = 8)"""
 import os, sys
 import numpy as np, pandas as pd
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
-OUT = os.environ.get("PIURA_INFORME", r"E:\proyecto_piura\informe")
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
+D = os.environ.get("PIURA_DATOS", _DATOS)
+OUT = os.environ.get("PIURA_INFORME", _os.path.join(_BASE, "informe"))
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 8
 os.makedirs(OUT, exist_ok=True)
 def esc(x):

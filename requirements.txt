@@ -1,0 +1,15 @@
+# Dependencias de los scripts (Python 3.11).
+# Las versiones exactas se fijan con el comando de pip freeze del README (seccion "Como reproducir").
+numpy
+scipy
+pandas
+matplotlib
+rasterio
+geopandas
+fiona
+pyproj
+shapely
+networkx
+python-sat
+scikit-learn
+openpyxl

@@ -1,7 +1,10 @@
 from pathlib import Path
 import geopandas as gpd
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-BASE = Path(r"E:\proyecto_piura")
+BASE = Path(_BASE)
 SRC = BASE / "datos" / "mancha_urbana_candidatas.gpkg"
 OUT = BASE / "datos" / "zona_urbana_piura.gpkg"
 if OUT.exists():

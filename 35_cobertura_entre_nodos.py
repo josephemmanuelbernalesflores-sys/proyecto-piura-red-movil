@@ -16,11 +16,14 @@ import numpy as np
 import pandas as pd
 import rasterio
 from scipy.spatial import cKDTree
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 if len(sys.argv) < 2:
     sys.exit("Uso: python 35_cobertura_entre_nodos.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 
 # ---- Parametros: identicos a 23_rsrp.py ----
 P = {"LTE": dict(FC=1.8, PTX=46.0, G=18.0, NRB=100, FEEDER=0.5, O2I_Z1=16.647),

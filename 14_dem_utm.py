@@ -5,12 +5,15 @@ import rasterio
 import geopandas as gpd
 from rasterio.transform import from_origin
 from rasterio.warp import reproject, Resampling
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
 PX = 25.0  # tamaño de píxel de cálculo (m), SUPUESTO
-ruta_urb = r"E:\proyecto_piura\datos\zona_urbana_piura.gpkg"
-ruta_dem = r"E:\proyecto_piura\datos\Copernicus_DSM_COG_10_S06_00_W081_00_DEM.tif"
-ruta_out = r"E:\proyecto_piura\datos\dem_calculo_utm25.tif"
-ruta_json = r"E:\proyecto_piura\datos\malla_calculo.json"
+ruta_urb = _os.path.join(_DATOS, "zona_urbana_piura.gpkg")
+ruta_dem = _os.path.join(_DATOS, "Copernicus_DSM_COG_10_S06_00_W081_00_DEM.tif")
+ruta_out = _os.path.join(_DATOS, "dem_calculo_utm25.tif")
+ruta_json = _os.path.join(_DATOS, "malla_calculo.json")
 
 calc = gpd.read_file(ruta_urb, layer="calculo_2km")
 print("CRS calculo:", calc.crs)

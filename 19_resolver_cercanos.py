@@ -9,8 +9,11 @@ import os, sys
 import numpy as np
 import geopandas as gpd
 from scipy.spatial import cKDTree
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-BASE = os.environ.get("PIURA_BASE", r"E:\proyecto_piura")
+BASE = os.environ.get("PIURA_BASE", _BASE)
 D = os.path.join(BASE, "datos")
 TECH = (sys.argv[1] if len(sys.argv) > 1 else "LTE").upper()
 FACTOR = float(sys.argv[2]) if len(sys.argv) > 2 else 0.5

@@ -4,9 +4,12 @@ altura de antena (25 vs 30 m, TR 38.901 usa 25 m por defecto), sigma de sombra (
 No guarda .tif. Escribe sensibilidad_<TECH>.csv."""
 import os, sys, subprocess, time
 import pandas as pd
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 if len(sys.argv) < 2: sys.exit("Uso: python 29_sensibilidad.py LTE|NR")
 TECH = sys.argv[1].upper()
-D = os.environ.get("PIURA_DATOS", r"E:\proyecto_piura\datos")
+D = os.environ.get("PIURA_DATOS", _DATOS)
 MOTOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "23_rsrp.py")
 ESC = [("Diseno actual (hBS 30 m, sigma 8 dB, foliage 1 dB)", {}),
        ("hBS = 25 m (valor por defecto TR 38.901)", {"HBS_OVR": "25"}),

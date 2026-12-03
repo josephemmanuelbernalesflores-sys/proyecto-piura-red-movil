@@ -6,9 +6,12 @@ from qgis.core import (QgsProject, QgsVectorLayer, QgsRasterLayer, QgsCoordinate
                        QgsMarkerSymbol, QgsColorRampShader, QgsRasterShader, QgsSingleBandPseudoColorRenderer,
                        QgsPalettedRasterRenderer, QgsProperty, QgsSingleSymbolRenderer, QgsRasterRange)
 from qgis.PyQt.QtGui import QColor
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)) if "__file__" in globals() else _os.getcwd())
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-D = r"E:\proyecto_piura\datos"
-SALIDA = r"E:\proyecto_piura\piura_final.qgz"
+D = _DATOS
+SALIDA = _os.path.join(_BASE, "piura_final.qgz")
 proyecto = QgsProject.instance()
 proyecto.clear()
 proyecto.setCrs(QgsCoordinateReferenceSystem("EPSG:32717"))

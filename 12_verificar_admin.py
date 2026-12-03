@@ -1,8 +1,11 @@
 import geopandas as gpd
 import fiona
+import os as _os
+_BASE = _os.environ.get("PIURA_BASE", _os.path.dirname(_os.path.abspath(__file__)))
+_DATOS = _os.environ.get("PIURA_DATOS", _os.path.join(_BASE, "datos"))
 
-ruta_admin = r"E:\proyecto_piura\zona_piura_admin.gpkg"
-ruta_urb = r"E:\proyecto_piura\datos\zona_urbana_piura.gpkg"
+ruta_admin = _os.path.join(_BASE, "zona_piura_admin.gpkg")
+ruta_urb = _os.path.join(_DATOS, "zona_urbana_piura.gpkg")
 
 
 def unir(gdf):
