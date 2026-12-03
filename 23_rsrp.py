@@ -24,8 +24,18 @@ SLA_V, A_H_MAX, A_MAX = 20.0, 30.0, 30.0
 HBW = 65.0            # 38.901 Tabla 7.3-1
 FOLIAGE = float(os.environ.get("FOLIAGE_OVR", 1.0))         # dB, Excel Entradas!B10
 O2I = {1: P["O2I_Z1"], 2: 0.0, 3: 0.0, 0: 0.0}   # Excel hoja Zonas: Z1 interior baja perdida, Z2/Z3 exterior
+O2I_ALTA = {"LTE": 26.988, "NR": 32.499}[TECH]   # dB, Excel LinkBudget_*: O2I total, edificio de alta perdida
+O2I_MODE = os.environ.get("O2I_MODE", "diseno")  # diseno | exterior | interior | interior_alta
+if O2I_MODE == "exterior":
+    O2I = {z: 0.0 for z in (0, 1, 2, 3)}
+elif O2I_MODE == "interior":
+    O2I = {z: P["O2I_Z1"] for z in (0, 1, 2, 3)}
+elif O2I_MODE == "interior_alta":
+    O2I = {z: O2I_ALTA for z in (0, 1, 2, 3)}
+elif O2I_MODE != "diseno":
+    sys.exit("O2I_MODE desconocido: " + O2I_MODE)
 SIG_CIUDAD, SIG_O2I_Z1 = float(os.environ.get("SIGMA_OVR", 8.0)), 4.4                # Excel: sigma ciudad 8 dB; sigma adicional O2I baja perdida 4.4 dB
-SIGMA = {0: SIG_CIUDAD, 1: float(np.hypot(SIG_CIUDAD, SIG_O2I_Z1)), 2: SIG_CIUDAD, 3: SIG_CIUDAD}
+SIGMA = {z: (float(np.hypot(SIG_CIUDAD, SIG_O2I_Z1)) if O2I[z] > 0 else SIG_CIUDAD) for z in (0, 1, 2, 3)}
 UMBRAL = -105.0
 # --- Sobrescrituras para optimizacion (27_optimizar.py). Por defecto = diseno base (todo en 0) ---
 ROT_AZ = float(os.environ.get("ROT_AZ", 0))            # grados, se suma a todos los azimuts
@@ -179,6 +189,8 @@ for z in (1, 2, 3):
     rz = np.where(np.isfinite(rs[m]), rs[m], -200)
     _zm[z] = 100 * np.mean(ndtr((rz - UMBRAL) / sig[m]))
 _sp = np.percentile(sn, [5, 50])
+UMB_SINR = (-6.7, -3.0, 0.0, 3.0, 6.0, 10.0)   # dB, umbrales de referencia (ver 37_sinr_criterio.py)
+print("SINRUMB|" + "|".join("%g:%.2f" % (u, 100 * np.mean(sn >= u)) for u in UMB_SINR))
 print("RESUMEN|%s|%g|%g|%g|%g|%g|%.2f|%.2f|%.2f|%.1f|%.1f|%.2f|%.2f|%.2f|%.2f" % (TECH, ROT_AZ, DTILT_Z1, DTILT_RESTO, DPTX_Z1, DPTX_RESTO,
       100 * np.mean(r >= UMBRAL), 100 * np.mean(ndtr((r - UMBRAL) / sg)), 100 * np.mean(r - Z90 * sg >= UMBRAL),
       np.percentile(r, 5), _sp[0], _sp[1], _zm[1], _zm[2], _zm[3]))

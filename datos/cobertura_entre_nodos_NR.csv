@@ -2,18 +2,18 @@
 Area de diseno,90.13,km2
 "Cobertura con al menos 1 sitio (RSRP >= -105 dBm, sin sombra)",100.0,% del area
 Cobertura con al menos 2 sitios distintos,100.0,% del area
-Cobertura con al menos 3 sitios distintos,99.87,% del area
+Cobertura con al menos 3 sitios distintos,99.88,% del area
 Cobertura con exactamente 1 sitio,0.0,% del area
-Zona de frontera: mejor y segundo sitio a menos de 3 dB (con mejor >= -105 dBm),19.15,% del area
-Zona de frontera: mejor y segundo sitio a menos de 6 dB (con mejor >= -105 dBm),35.75,% del area
-Solape util de traspaso: segundo sitio >= -105 dBm y a menos de 6 dB del mejor,35.75,% del area
-"Diferencia mejor - segundo sitio, mediana",8.83,dB
-Z1: cobertura con al menos 2 sitios,99.96,% de la zona
+Zona de frontera: mejor y segundo sitio a menos de 3 dB (con mejor >= -105 dBm),19.05,% del area
+Zona de frontera: mejor y segundo sitio a menos de 6 dB (con mejor >= -105 dBm),35.59,% del area
+Solape util de traspaso: segundo sitio >= -105 dBm y a menos de 6 dB del mejor,35.59,% del area
+"Diferencia mejor - segundo sitio, mediana",8.86,dB
+Z1: cobertura con al menos 2 sitios,99.97,% de la zona
 Z2: cobertura con al menos 2 sitios,100.0,% de la zona
 Z3: cobertura con al menos 2 sitios,100.0,% de la zona
-Sitios en la zona de diseno,322.0,sitios
-"Distancia al sitio vecino mas cercano, mediana",245.38,m
+Sitios en la zona de diseno,334.0,sitios
+"Distancia al sitio vecino mas cercano, mediana",245.39,m
 "Distancia al sitio vecino mas cercano, percentil 5",245.38,m
-"Distancia al sitio vecino mas cercano, percentil 95",770.4,m
-Densidad de sitios,3.57,sitios/km2
-ISD hexagonal equivalente = sqrt(2 / (sqrt(3) * densidad)),568.52,m
+"Distancia al sitio vecino mas cercano, percentil 95",770.33,m
+Densidad de sitios,3.71,sitios/km2
+ISD hexagonal equivalente = sqrt(2 / (sqrt(3) * densidad)),558.21,m

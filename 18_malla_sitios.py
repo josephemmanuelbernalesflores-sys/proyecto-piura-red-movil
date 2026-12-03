@@ -63,7 +63,7 @@ def ajustar(poly, n_obj, area_km2, origen, escalas=np.linspace(0.85, 1.20, 36), 
 
 
 # ---- 1) Objetivos desde el Excel v3 (solo lectura) ----
-cand = sorted(glob.glob(os.path.join(BASE, "Planificacion_LinkBudget*v3*.xlsx")))
+cand = sorted(glob.glob(os.path.join(BASE, "Planificacion_LinkBudget*.xlsx")))
 if not cand:
     sys.exit("No encuentro el Excel v3 en " + BASE)
 wb = openpyxl.load_workbook(cand[-1], data_only=True)
