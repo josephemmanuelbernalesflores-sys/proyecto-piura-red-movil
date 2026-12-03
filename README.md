@@ -10,8 +10,8 @@
 ![CRS](https://img.shields.io/badge/CRS-EPSG%3A32717-0B2540)
 ![Bandas](https://img.shields.io/badge/LTE%201800%20MHz%20%2B%20NR%203500%20MHz-F2A33A)
 
-Proyecto final del curso **Comunicaciones Móviles** · Universidad Nacional de Piura · Ciclo X<br>
-Docente: Ing. José Ericson Ibañez Facundo · **Grupo 5**
+Proyecto final del curso **Sistemas de Comunicaciones Móviles** · Universidad Nacional de Piura · Ciclo X<br>
+Docente: Ing. José Ericson Ibañez Facundo · **Grupo 7**
 
 <img src="resultados/mapa_piura.png" alt="Red LTE + NR sobre la zona de diseño de Piura" width="820">
 
@@ -22,18 +22,19 @@ Docente: Ing. José Ericson Ibañez Facundo · **Grupo 5**
 1. [Resumen](#resumen)
 2. [Documentos del proyecto](#documentos-del-proyecto)
 3. [Resultados principales](#resultados-principales)
-4. [Mapas de resultados](#mapas-de-resultados)
-5. [Metodología](#metodología)
-6. [Optimización](#optimización)
-7. [Sensibilidad y Monte Carlo](#sensibilidad-y-monte-carlo)
-8. [Penetración interior (O2I) y SINR](#penetración-interior-o2i-y-sinr)
-9. [Cobertura entre nodos](#cobertura-entre-nodos)
-10. [Plan de radio](#plan-de-radio)
-11. [Estructura del repositorio](#estructura-del-repositorio)
-12. [Cómo reproducir](#cómo-reproducir)
-13. [Supuestos declarados](#supuestos-declarados)
-14. [Equipo](#equipo)
-15. [Referencias](#referencias)
+4. [Mejoras del proyecto](#mejoras-del-proyecto)
+5. [Mapas de resultados](#mapas-de-resultados)
+6. [Metodología](#metodología)
+7. [Optimización](#optimización)
+8. [Sensibilidad y Monte Carlo](#sensibilidad-y-monte-carlo)
+9. [Penetración interior (O2I) y SINR](#penetración-interior-o2i-y-sinr)
+10. [Cobertura entre nodos](#cobertura-entre-nodos)
+11. [Plan de radio](#plan-de-radio)
+12. [Estructura del repositorio](#estructura-del-repositorio)
+13. [Cómo reproducir](#cómo-reproducir)
+14. [Supuestos declarados](#supuestos-declarados)
+15. [Equipo](#equipo)
+16. [Referencias](#referencias)
 
 ## Resumen
 
@@ -66,6 +67,30 @@ Zona de diseño, red final optimizada.
 | Meta | 95 % | 95 % |
 | Colisiones / confusiones de PCI | 0 / 0 | 0 / 0 |
 | Tracking Areas | 9 | 12 |
+
+## Mejoras del proyecto
+
+El diseño evolucionó en varias rondas de refinamiento. Esta tabla compara la versión anterior del diseño con la red final.
+
+| Indicador | Versión anterior | Red final |
+|---|---|---|
+| Sitios de diseño LTE | 237 | **275** |
+| Sitios de diseño NR | 322 | **334** |
+| Cobertura de área LTE (RSRP ≥ −105 dBm) | 96.6 % | **97.63 %** |
+| Cobertura de área NR (RSRP ≥ −105 dBm) | 98.4 % | **98.59 %** |
+| LTE con potencia −3 dB | 93.32 % | **95.09 %** |
+| LTE con σ = 10 dB | 93.76 % | **95.15 %** |
+| Variantes de sensibilidad analizadas | 4 | **9** |
+
+**Qué se mejoró**
+
+1. **Red de sitios.** Se añadieron 18 sitios de reserva en LTE (6 en Z1, 11 en Z2 y 1 en Z3) y se completó la malla con 20 sitios en LTE y 12 en NR. Con ello LTE mantiene 95 % o más en las 9 variantes de sensibilidad.
+2. **Optimización.** Rotación de azimut de 30° y +3 dB de potencia en Z1 en ambas tecnologías, y tilt de +2° en Z1 para NR. En LTE se evaluaron los tilts y el valor de 0° resultó el mejor.
+3. **Robustez.** Análisis de sensibilidad ampliado a 9 variantes, diagrama tornado, simulación Monte Carlo de 300 realizaciones con sombra correlacionada y validación numérica de la fórmula de Reudink (`datos/reudink_validacion.csv`).
+4. **Escenarios nuevos.** Cobertura con penetración interior (O2I) por zona, criterio de SINR según la carga de la red y cobertura entre nodos (doble y triple cobertura, ISD).
+5. **Plan de radio.** Asignación de N_ID¹ refinada por contacto entre sectores (criterios mod 4 y mod 6), Tracking Areas balanceadas, PRACH de NR con Ncs calculado según el radio de servicio medido, y mapas con etiquetas de PCI en QGIS.
+6. **Documentación.** Informe de 30 páginas con todas las cifras actualizadas y anexos generados desde los CSV (`33_exportar_datos.py` y luego `34_anexo_latex.py`). El Excel incluye la hoja `Alcance_Supuestos` y la auditoría de verificaciones.
+7. **Reproducibilidad.** `run_all.py`, dependencias con versiones fijadas en `requirements.txt`, rutas relativas en los scripts, licencia MIT y `CITATION.cff`.
 
 ## Mapas de resultados
 
