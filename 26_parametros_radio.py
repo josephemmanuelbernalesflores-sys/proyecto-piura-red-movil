@@ -8,6 +8,9 @@
 #   UMBRAL_FUERTE   contacto (px) desde el que una vecina es "fuerte"          [10]    SUPUESTO
 #   LS_ITER         iteraciones de la busqueda local de N_ID2                  [400000]
 #   PRESUPUESTO_SAT conflictos maximos por intento del solver SAT              [5000000]
+# Mejoras (variables de entorno opcionales):
+#   REF_PASOS       barridos de refinamiento de N_ID1 (reduce mod 4 / mod 6 ponderado)   [6]
+#   TA_TOL          TA balanceadas: cada TA admite hasta (1+TA_TOL) x sitios/TA          [0.0]
 import os, sys, math
 import numpy as np
 import pandas as pd
@@ -210,20 +213,51 @@ nombre_, c2 = min(cands, key=lambda t_: (objetivo(t_[1]), conflictos(t_[1])[0]))
 n1, w1 = conflictos(c2)
 print("Busqueda local de N_ID2 (gana: %s): pares con mod 3 repetido %d -> %d | contacto en conflicto %.2f %% -> %.2f %% del total"
       % (nombre_, n0, n1, 100 * w0 / W_TOT, 100 * w1 / W_TOT))
-# Paso B: N_ID1 para evitar colision/confusion (2 saltos) y mod 30 entre vecinas
+# Paso B: N_ID1 para evitar colision/confusion (2 saltos) y mod 30 entre vecinas, y reducir el mod KSOFT
+# (NR: PCI mod 4 = desplazamiento en frecuencia de los DM-RS del PBCH; LTE: mod 6) ponderado por contacto de frontera.
+# 1) pasada voraz   2) barridos de refinamiento con TODAS las vecinas ya asignadas (el voraz solo ve las previas).
 NID1 = NP // 3; pci = np.full(N, -1)
-for v in orden:
+KS = CFG["KSOFT"]
+REF_PASOS = int(os.environ.get("REF_PASOS", 6))
+def _wk(w_):
+    return w_ef(min(float(w_), 100.0))      # mismo sitio (peso 10**6) se acota para que no domine
+def _puntaje(v):
+    """Puntaje (menor es mejor) de cada N_ID1 candidato del sector v dadas las vecinas ya asignadas.
+    Importancia: PCI prohibido (colision/confusion) >> mod 30 a 1 salto >> mod KS ponderado >> mod 30 a 2 saltos."""
     cand1 = np.arange(NID1); pc = 3 * cand1 + c2[v]
-    p1 = np.array([pci[j] for j in adj[v] if pci[j] >= 0], int)
+    nb = [(j, w_) for j, w_ in zip(vec[v], wv[v]) if pci[j] >= 0]
+    p1 = np.array([pci[j] for j, _ in nb], int)
+    w1 = np.array([_wk(w_) for _, w_ in nb], float)
     p2 = np.array([pci[j] for j in adj2[v] if pci[j] >= 0], int)
-    prohibido = np.isin(pc, p1) | np.isin(pc, p2)
+    proh = np.isin(pc, p1) | np.isin(pc, p2)
     m30_1 = np.bincount(p1 % 30, minlength=30)[pc % 30]
     m30_2 = np.bincount(p2 % 30, minlength=30)[pc % 30]
-    mk = np.bincount(p1 % CFG["KSOFT"], minlength=CFG["KSOFT"])[pc % CFG["KSOFT"]]
-    clave = np.lexsort((cand1, mk, m30_2, m30_1, prohibido))
-    pci[v] = pc[clave[0]]
-    if prohibido[clave[0]]:
+    mk = np.bincount(p1 % KS, weights=w1, minlength=KS)[pc % KS]
+    return proh * 1e15 + m30_1 * 1e12 + mk * 1e4 + m30_2, pc, proh
+for v in orden:
+    sc_, pc_, proh_ = _puntaje(v)
+    k_ = int(np.argmin(sc_)); pci[v] = pc_[k_]
+    if proh_[k_]:
         print("AVISO: sin PCI libre para el sector", sec["sector_id"].iloc[v])
+def _conf_k():
+    n = nf = 0; w = 0.0
+    for (i, j), p_ in peso.items():
+        if p_ < 10 ** 6 and pci[i] % KS == pci[j] % KS:
+            n += 1; w += p_; nf += int(p_ >= UMBRAL_FUERTE)
+    return n, nf, w
+n_a, nf_a, w_a = _conf_k()
+for paso_ in range(REF_PASOS):
+    cambios_ = 0
+    for v in orden:
+        sc_, pc_, proh_ = _puntaje(v)
+        k_ = int(np.argmin(sc_)); act_ = np.nonzero(pc_ == pci[v])[0]
+        if len(act_) and sc_[k_] < sc_[act_[0]] - 0.5:     # solo se mueve si mejora de verdad (evita vaivenes)
+            pci[v] = pc_[k_]; cambios_ += 1
+    if not cambios_:
+        break
+n_b, nf_b, w_b = _conf_k()
+print("Refinamiento de N_ID1 (%d barridos): pares con mod %d repetido %d -> %d | vecinas fuertes (>= %d px) %d -> %d | contacto en conflicto %.2f %% -> %.2f %% del total"
+      % (paso_ + 1, KS, n_a, n_b, UMBRAL_FUERTE, nf_a, nf_b, 100 * w_a / W_TOT, 100 * w_b / W_TOT))
 sec["PCI"] = pci; sec["N_ID1"] = pci // 3; sec["N_ID2"] = pci % 3
 
 # ---------------- PRACH (grupo de raices) ----------------
@@ -324,10 +358,29 @@ else:
     sec["PRACH_raices"] = ["%d-%d" % (g * R_RAICES, g * R_RAICES + R_RAICES - 1) for g in grp]
 sec["PRACH_Ncs"] = NCS
 
-# ---------------- Tracking Areas (k-means sobre sitios) ----------------
+# ---------------- Tracking Areas (k-means balanceado sobre sitios) ----------------
+# El k-means simple concentra el nucleo denso en pocas TA (cociente max/min de sitios 4.6 en NR), lo que carga el paging
+# y los TAU de esas TA. Aqui cada TA admite como maximo (1 + TA_TOL) x (sitios / TA): la asignacion sitio -> TA se resuelve
+# como problema de asignacion optima (Hungaro) con capacidad, y los centros se recalculan hasta converger.
+# El numero de sitios por TA es un indicador de la carga de paging (aproxima el trafico; no se midio trafico por sitio).
+from scipy.optimize import linear_sum_assignment
 sitios = sec.groupby("sitio_id")[["x_utm", "y_utm"]].first()
+P_ = sitios.to_numpy(float); n_s = len(P_); K_ = CFG["NTA"]
+TA_TOL = float(os.environ.get("TA_TOL", 0.0))
+cap_ = int(math.ceil(n_s / K_ * (1 + TA_TOL)))
 np.random.seed(1)
-_, lab = kmeans2(sitios.to_numpy(float), CFG["NTA"], minit="++", seed=1)
+_, lab0 = kmeans2(P_, K_, minit="++", seed=1)
+cent = np.array([P_[lab0 == k].mean(0) if (lab0 == k).any() else P_[np.random.randint(n_s)] for k in range(K_)])
+lab = lab0.copy()
+for _it in range(100):
+    d2_ = ((P_[:, None, :] - cent[None, :, :]) ** 2).sum(2)
+    _, col_ = linear_sum_assignment(np.repeat(d2_, cap_, axis=1))      # cada TA ofrece cap_ plazas
+    nuevo_ = col_ // cap_
+    if np.array_equal(nuevo_, lab):
+        break
+    lab = nuevo_
+    cent = np.array([P_[lab == k].mean(0) if (lab == k).any() else cent[k] for k in range(K_)])
+print("\nTA balanceadas: capacidad %d sitios por TA (%.0f %% sobre el promedio %.1f), %d iteraciones" % (cap_, 100 * TA_TOL, n_s / K_, _it + 1))
 ta_sitio = dict(zip(sitios.index, lab + 1))
 sec["TA"] = sec["sitio_id"].map(ta_sitio)
 sec["TAC"] = sec["TA"]    # PLACEHOLDER: el TAC real lo define el operador
