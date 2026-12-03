@@ -1,150 +1,267 @@
+<div align="center">
+
 # Red móvil 4G LTE + 5G NR para Piura Metropolitana
 
-Proyecto final del curso **Comunicaciones Móviles** (Universidad Nacional de Piura, Ingeniería). Docente: Ing. José Ericson Ibañez Facundo.
+**Planificación, dimensionamiento y simulación de cobertura con QGIS, Python y Excel**
 
-Se diseña, dimensiona y simula una red móvil híbrida **LTE 1800 MHz + 5G NR 3.5 GHz** para una zona urbana de diseño de **90.1 km²** (unos 520 000 habitantes), con herramientas libres: **QGIS y Python**. El repositorio contiene todo el flujo: desde la delimitación de la zona hasta el plan de radio (PCI, PRACH y áreas de seguimiento), el análisis de sensibilidad y los mapas finales.
+![QGIS](https://img.shields.io/badge/QGIS-3.44-589632?logo=qgis&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Modelo](https://img.shields.io/badge/3GPP-TR%2038.901%20UMa-1C7C8C)
+![CRS](https://img.shields.io/badge/CRS-EPSG%3A32717-0B2540)
+![Bandas](https://img.shields.io/badge/LTE%201800%20MHz%20%2B%20NR%203500%20MHz-F2A33A)
 
-| Entregable | Archivo |
+Proyecto final del curso **Comunicaciones Móviles** · Universidad Nacional de Piura · Ciclo X<br>
+Docente: Ing. José Ericson Ibañez Facundo · **Grupo 5**
+
+<img src="resultados/mapa_piura.png" alt="Red LTE + NR sobre la zona de diseño de Piura" width="820">
+
+</div>
+
+## Contenido
+
+1. [Resumen](#resumen)
+2. [Documentos del proyecto](#documentos-del-proyecto)
+3. [Resultados principales](#resultados-principales)
+4. [Mapas de resultados](#mapas-de-resultados)
+5. [Metodología](#metodología)
+6. [Optimización](#optimización)
+7. [Sensibilidad y Monte Carlo](#sensibilidad-y-monte-carlo)
+8. [Penetración interior (O2I) y SINR](#penetración-interior-o2i-y-sinr)
+9. [Cobertura entre nodos](#cobertura-entre-nodos)
+10. [Plan de radio](#plan-de-radio)
+11. [Estructura del repositorio](#estructura-del-repositorio)
+12. [Cómo reproducir](#cómo-reproducir)
+13. [Supuestos declarados](#supuestos-declarados)
+14. [Equipo](#equipo)
+15. [Referencias](#referencias)
+
+## Resumen
+
+Se diseñó una red celular híbrida para Piura Metropolitana: **4G LTE en 1800 MHz** (capa de cobertura) y **5G NR en 3.5 GHz** (capa de capacidad). La zona de diseño es de **90.1 km²** con unos **520 000 habitantes**, y la meta es **RSRP ≥ −105 dBm en al menos el 95 % del área**.
+
+El trabajo recorre el ciclo completo de planificación: zonificación con datos abiertos, balance de enlace, dimensionamiento de sitios, simulación píxel a píxel (malla de 25 m), optimización, análisis de sensibilidad, Monte Carlo, plan de radio (PCI, PRACH, Timing Advance, Tracking Areas) y verificación de cobertura entre nodos. Todo se hizo con software libre (se usó QGIS y Python en lugar de Atoll, con la aceptación del docente) y se reproduce desde los scripts de este repositorio.
+
+## Documentos del proyecto
+
+| Documento | Ubicación |
 |---|---|
-| Informe (PDF, 30 páginas) | [`informe/informe_final.pdf`](informe/informe_final.pdf) |
-| Fuente del informe (LaTeX) | [`informe/main.tex`](informe/main.tex) y los anexos `informe/anexo_LTE.tex`, `informe/anexo_NR.tex` |
-| Excel de dimensionamiento y link budget | [`Planificacion_LinkBudget_Proyecto_Final_v5.xlsx`](Planificacion_LinkBudget_Proyecto_Final_v5.xlsx) |
-| Presentación (fuente LaTeX) | [`presentacion/presentacion.tex`](presentacion/presentacion.tex) |
-| Mapas finales de QGIS | carpeta [`resultados/`](resultados/) |
-| Mapas y gráficos de la simulación | carpeta [`datos/mapas/`](datos/mapas/) |
+| Informe técnico (PDF, 30 páginas) | [`informe/informe_final.pdf`](informe/informe_final.pdf) |
+| Código LaTeX del informe y anexos | [`informe/`](informe/) |
+| Balance de enlace y planificación (Excel) | [`Planificacion_LinkBudget_Proyecto_Final_v5.xlsx`](Planificacion_LinkBudget_Proyecto_Final_v5.xlsx) |
+| Presentación (código LaTeX) | [`presentacion/`](presentacion/) |
+| Mapas de gran formato (PNG y PDF) | [`resultados/`](resultados/) |
+| Mapas y gráficos de análisis | [`datos/mapas/`](datos/mapas/) |
 
 ## Resultados principales
 
-**Red final**
+Zona de diseño, red final optimizada.
 
-| | LTE 1800 MHz | NR 3.5 GHz |
+| Indicador | LTE 1800 | NR 3500 |
 |---|---|---|
-| Sitios en la zona de diseño | 275 (257 de dimensionamiento + 18 de reserva) | 334 |
-| Sitios en la zona de cálculo (con colchón de 2 km) | 448 | 545 |
+| Sitios de diseño | 275 (257 + 18 de reserva) | 334 |
+| Sitios con colchón de 2 km | 448 | 545 |
 | Sectores | 1 344 | 1 635 |
-| Optimización elegida | rotación de azimut de 30° y +3 dB de potencia en Z1 | rotación de 30°, tilt +2° y +3 dB de potencia en Z1 |
+| Cobertura de área, RSRP ≥ −105 dBm (σ = 8 dB) | **97.63 %** | **98.59 %** |
+| Cobertura en Z1 (zona densa, con O2I) | 95.91 % | 98.11 % |
+| Meta | 95 % | 95 % |
+| Colisiones / confusiones de PCI | 0 / 0 | 0 / 0 |
+| Tracking Areas | 9 | 12 |
 
-**Cobertura de área** (RSRP ≥ −105 dBm, con sombra log-normal σ = 8 dB; meta: 95 %)
+## Mapas de resultados
 
-| | LTE antes | LTE después | NR antes | NR después |
-|---|---|---|---|---|
-| Total | 96.51 % | **97.63 %** | 97.62 % | **98.59 %** |
-| Z1 (núcleo urbano, interior de baja pérdida) | 91.51 % | 95.91 % | 94.98 % | 98.11 % |
-| Z2 | 97.20 % | 97.93 % | 98.04 % | 98.70 % |
-| Z3 | 96.91 % | 97.67 % | 97.77 % | 98.56 % |
-| RSRP percentil 5 | −96.3 dBm | −93.3 dBm | −94.9 dBm | −91.5 dBm |
-| SINR percentil 5 / 50 (carga completa) | −3.6 / 3.2 dB | −2.6 / 3.7 dB | −4.5 / 3.0 dB | −3.0 / 3.7 dB |
+| RSRP LTE 1800 | RSRP NR 3500 |
+|---|---|
+| ![RSRP LTE](datos/mapas/mapa_RSRP_LTE.png) | ![RSRP NR](datos/mapas/mapa_RSRP_NR.png) |
+| **SINR LTE 1800** | **SINR NR 3500** |
+| ![SINR LTE](datos/mapas/mapa_SINR_LTE.png) | ![SINR NR](datos/mapas/mapa_SINR_NR.png) |
+| **RSRQ LTE 1800** | **RSRQ NR 3500** |
+| ![RSRQ LTE](datos/mapas/mapa_RSRQ_LTE.png) | ![RSRQ NR](datos/mapas/mapa_RSRQ_NR.png) |
+| **Throughput LTE 1800** | **Throughput NR 3500** |
+| ![THR LTE](datos/mapas/mapa_THR_LTE.png) | ![THR NR](datos/mapas/mapa_THR_NR.png) |
+| **Mejor servidor LTE** | **Mejor servidor NR** |
+| ![Servidor LTE](datos/mapas/mapa_servidor_LTE.png) | ![Servidor NR](datos/mapas/mapa_servidor_NR.png) |
+| **Multiplicidad de cobertura LTE** | **Multiplicidad de cobertura NR** |
+| ![Multiplicidad LTE](datos/mapas/mapa_multiplicidad_LTE.png) | ![Multiplicidad NR](datos/mapas/mapa_multiplicidad_NR.png) |
+| **Solape entre sitios LTE** | **Solape entre sitios NR** |
+| ![Solape LTE](datos/mapas/mapa_solape_LTE.png) | ![Solape NR](datos/mapas/mapa_solape_NR.png) |
 
-«Antes» es la misma red de sitios con azimut nominal; «después» es la red optimizada.
+**Distribución del RSRP (histograma y CDF)**
 
-**Sensibilidad** (cobertura de área total, `datos/sensibilidad_*.csv`): LTE se mantiene sobre el 95 % en las nueve variantes. Los casos más ajustados son potencia −3 dB (95.09 %) y σ = 10 dB (95.15 %); NR tiene más holgura (mínimo 96.71 %).
+| LTE 1800 | NR 3500 |
+|---|---|
+| ![Histograma LTE](datos/mapas/hist_LTE.png) | ![Histograma NR](datos/mapas/hist_NR.png) |
+| ![CDF LTE](datos/mapas/cdf_RSRP_LTE.png) | ![CDF NR](datos/mapas/cdf_RSRP_NR.png) |
 
-| Variante | LTE | NR |
-|---|---|---|
-| Diseño base | 97.63 % | 98.59 % |
-| σ = 6 dB | 99.26 % | 99.67 % |
-| σ = 10 dB | 95.15 % | 96.71 % |
-| Foliage 3 dB | 96.11 % | 97.58 % |
-| Potencia −3 dB | 95.09 % | 96.88 % |
-| Sin los +3 dB de Z1 | 97.23 % | 98.37 % |
-
-![Efecto de cada supuesto sobre la cobertura](datos/mapas/tornado_sensibilidad.png)
-
-**Monte Carlo** (300 realizaciones de la sombra): con sombra independiente la media coincide con el valor analítico (LTE 97.625 % frente a 97.626 %; NR 98.585 % frente a 98.586 %). Con sombra correlacionada de hasta 200 m, el intervalo que contiene el 95 % de las realizaciones es 96.90–98.20 % en LTE y 98.13–98.99 % en NR, y todas las realizaciones quedan sobre el 95 %.
-
-**Plan de radio** (script `26_parametros_radio.py`)
-
-| | LTE | NR |
-|---|---|---|
-| Pares de vecinas | 3 912 | 4 810 |
-| Colisiones y confusiones de PCI | 0 y 0 | 0 y 0 |
-| Vecinas con igual PCI mod 30 | 0 | 0 |
-| PCI usados | 23 de 504 | 54 de 1 008 |
-| PRACH | Ncs = 13, 838 grupos, 0 conflictos a 1 y 2 saltos | Ncs = 23, 12 grupos, 0 conflictos a 1 salto |
-| Áreas de seguimiento | 9 (48–50 sitios cada una) | 12 (43–46 sitios cada una) |
-
-**Cobertura entre nodos**: en LTE el 100 % del área tiene al menos 1 sitio, el 99.79 % al menos 2 y el 97.79 % al menos 3; en NR, 100 %, 100 % y 99.88 %.
-
-**Interiores (O2I)**: el diseño cumple la meta en exterior (98.0 % LTE y 98.8 % NR) y en el interior del núcleo Z1 (95.9 % y 98.1 %). Con una fracción supuesta de 70 % de usuarios en interior en las tres zonas, la cobertura combinada es 72.2 % (LTE) y 75.4 % (NR).
-
-## Mapas
+**Mapas de la red en QGIS** (gran formato, también en PDF dentro de [`resultados/`](resultados/))
 
 | LTE | NR |
 |---|---|
-| ![RSRP LTE](datos/mapas/mapa_RSRP_LTE.png) | ![RSRP NR](datos/mapas/mapa_RSRP_NR.png) |
-| ![SINR LTE](datos/mapas/mapa_SINR_LTE.png) | ![SINR NR](datos/mapas/mapa_SINR_NR.png) |
-
-Mapas finales de QGIS (formato PDF y PNG):
-
-- [`resultados/mapa_piura.png`](resultados/mapa_piura.png): SINR de LTE con los sitios por origen.
-- [`resultados/mapa_piura_RSRP_LTE.png`](resultados/mapa_piura_RSRP_LTE.png): RSRP de LTE.
-- [`resultados/mapa_piura_NR.png`](resultados/mapa_piura_NR.png): throughput de NR.
-- [`resultados/mapa_detalle_pci_LTE.png`](resultados/mapa_detalle_pci_LTE.png): detalle de la asignación de PCI (escala 1:10 000).
+| ![Mapa LTE](resultados/mapa_piura.png) | ![Mapa NR](resultados/mapa_piura_NR.png) |
+| ![RSRP LTE QGIS](resultados/mapa_piura_RSRP_LTE.png) | ![Detalle PCI LTE](resultados/mapa_detalle_pci_LTE.png) |
 
 ## Metodología
 
-- **Propagación**: 3GPP TR 38.901 UMa (máximo entre LOS y NLOS), antena a 30 m, sombra log-normal σ = 8 dB, foliage de 1 dB.
-- **Cobertura de área**: método de Reudink/Jakes con meta de RSRP ≥ −105 dBm en al menos el 95 % del área.
-- **Zonas**: Z1 núcleo denso con interior de baja pérdida (9.18 km²), Z2 (46.26 km²) y Z3 (34.56 km²). O2I en Z1: 16.647 dB (LTE) y 17.698 dB (NR).
-- **Interferencia**: SINR a carga completa en todos los sectores (caso conservador); throughput con la fórmula de Shannon truncada (eficiencia 0.6).
-- **Massive MIMO**: aproximado con 8 haces SSB fijos por sector.
-- **Optimización**: búsqueda por etapas (tilt en Z1, tilt en el resto, rotación del azimut, potencia en Z1).
+![Flujo metodológico](flujo_metodologico.png)
 
 ```mermaid
 flowchart LR
-    A["Zona, terreno y clutter<br/>scripts 01 a 17"] --> B["Malla de sitios, azimut y tilt<br/>scripts 18 a 22"]
-    B --> C["RSRP, RSRQ y throughput<br/>scripts 23 a 25"]
-    C --> D["Plan de radio<br/>script 26"]
-    C --> E["Optimización y comparación<br/>scripts 27 y 28"]
-    E --> F["Sensibilidad, Monte Carlo, O2I y SINR<br/>scripts 29, 30, 35 a 40"]
-    D --> G["Exportación, QGIS y anexo<br/>scripts 31 a 34"]
-    E --> G
+    A["Datos abiertos<br/>WorldCover · DEM · OSM"] --> B["Zonificación<br/>Z1 · Z2 · Z3"]
+    B --> C["Balance de enlace<br/>(Excel)"]
+    C --> D["Malla de sitios<br/>azimut y tilt iniciales"]
+    D --> E["Simulación RF<br/>RSRP · SINR · RSRQ · throughput"]
+    E --> F{"¿Cobertura<br/>≥ 95 %?"}
+    F -- No --> G["Optimización<br/>tilt · azimut · potencia"]
+    G --> E
+    F -- Sí --> H["Plan de radio<br/>PCI · PRACH · TA"]
+    H --> I["KPIs, sensibilidad<br/>e informe"]
 ```
 
-## Cómo reproducirlo
+**Modelo de propagación.** 3GPP TR 38.901 UMa con antena a 30 m, usuario a 1.5 m y sombra log-normal (σ = 8 dB). En la zona más densa (Z1) se añade la pérdida de penetración O2I. COST-231 Hata se usó solo como contraste. La cobertura de área se calcula con el enfoque de Reudink/Jakes.
 
-Requisitos: Python 3.11 y QGIS (para el script 31).
+**Zonas.** Z1 (9.2 km², O2I), Z2 (46.3 km²) y Z3 (34.6 km²). Los resultados se reportan sobre la zona de diseño (90.1 km²); el cálculo se extiende 2 km más allá del borde para incluir la interferencia de los sitios vecinos.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python run_all.py
-```
+**Simulación.** RSRP por píxel de 25 m; SINR con carga completa (caso más exigente); RSRQ derivado del SINR; throughput con el límite de Shannon (eficiencia 0.6) acotado por la eficiencia espectral máxima de cada tecnología. El Massive MIMO de NR se aproxima con 8 haces SSB fijos por sector.
 
-- `run_all.py` ejecuta el flujo principal (incluye los scripts 36 y 37). Los scripts 38 a 40 (sitios de reserva, tornado y Monte Carlo) se ejecutan por separado; la cabecera de cada script indica su uso.
-- `31_qgis_proyecto.py` se ejecuta **dentro de la consola de Python de QGIS** y genera el proyecto `piura_final.qgz` y los mapas de `resultados/`.
-- Los datos pesados (ESA WorldCover, DEM Copernicus y rásteres intermedios) están en `.gitignore`: los scripts `01_descargar_worldcover.py` y `13_descargar_dem.py` los descargan.
-- Las rutas se resuelven respecto a la carpeta del repositorio. Se pueden cambiar con las variables de entorno `PIURA_BASE` y `PIURA_DATOS`.
+## Optimización
 
-## Estructura
+Se aplicaron etapas sucesivas sobre la misma red de sitios. «Antes» corresponde a la red con azimut nominal.
 
-```
+| Cobertura RSRP ≥ −105 dBm | Antes | Después |
+|---|---|---|
+| LTE, zona de diseño | 96.51 % | 97.63 % |
+| LTE, Z1 | 91.51 % | 95.91 % |
+| NR, zona de diseño | 97.62 % | 98.59 % |
+| NR, Z1 | 94.98 % | 98.11 % |
+
+Medidas finales: rotación de azimut de 30° y +3 dB de potencia en Z1 (LTE y NR), y tilt de +2° en Z1 solo para NR. En LTE ningún tilt adicional mejoró el resultado, por lo que queda en 0°.
+
+![Comparación LTE](datos/mapas/comparacion_LTE.png)
+![Comparación NR](datos/mapas/comparacion_NR.png)
+
+## Sensibilidad y Monte Carlo
+
+**Sensibilidad** (9 variantes: altura de antena, σ, foliage, potencia, entre otras; detalle en `datos/sensibilidad_*.csv`):
+
+- LTE se mantiene en **95 % o más** en las 9 variantes, con margen fino en los casos más exigentes: potencia −3 dB 95.09 % y σ = 10 dB 95.15 %.
+- En Z1, LTE baja de 95 % con −3 dB de potencia, con σ = 10 dB y con foliage de 3 dB.
+- NR: peor caso 96.71 %.
+- Con el criterio más estricto de probabilidad puntual ≥ 90 %, LTE da 84.37 % (−3 dB), 87.69 % (σ = 10 dB) y 91.50 % (foliage de 3 dB).
+
+![Tornado de sensibilidad](datos/mapas/tornado_sensibilidad.png)
+
+**Monte Carlo** (300 realizaciones de la sombra): la media con sombra independiente coincide con el valor analítico. Con correlación espacial de hasta 200 m, el intervalo de confianza es 96.90–98.20 % en LTE y 98.13–98.99 % en NR; todas las realizaciones quedan en 95 % o más.
+
+| LTE | NR |
+|---|---|
+| ![Monte Carlo LTE](datos/mapas/montecarlo_LTE.png) | ![Monte Carlo NR](datos/mapas/montecarlo_NR.png) |
+
+## Penetración interior (O2I) y SINR
+
+**O2I.** El diseño cumple la meta en exterior (98.0 % LTE, 98.8 % NR) y en el interior de Z1 (95.9 % LTE, 98.1 % NR). Al combinar exterior e interior con una fracción interior de 0.7 (supuesto), la cobertura resulta 72.17 % en LTE y 75.35 % en NR frente a la meta de 95 %; este escenario se reporta como referencia para futuras mejoras (más densificación o small cells en interiores).
+
+**SINR** (diseño sin O2I, carga completa): SINR ≥ 0 dB en 76.97 % del área en LTE y 75.00 % en NR. Con la carga media del Excel para LTE (46.6 %), el área con SINR ≥ 0 dB sube a 97.77 %. La carga de NR del Excel (2.5 %) es solo una cota superior. El umbral de −6.7 dB es un supuesto.
+
+## Cobertura entre nodos
+
+Se mide con [`35_cobertura_entre_nodos.py`](35_cobertura_entre_nodos.py), que guarda en cada píxel el mejor y el segundo mejor sitio.
+
+| Indicador | LTE 1800 | NR 3500 |
+|---|---|---|
+| Área con al menos 1 sitio | 100 % | 100 % |
+| Área con al menos 2 sitios | 99.79 % | 100 % |
+| Área con al menos 3 sitios | 97.79 % | 99.88 % |
+| ISD hexagonal equivalente | 615 m | 558 m |
+
+La distancia mediana al vecino más cercano en NR (245 m) corresponde al espaciado de la malla densa de Z1.
+
+## Plan de radio
+
+| Parámetro | LTE | NR |
+|---|---|---|
+| Colisiones / confusiones de PCI | 0 / 0 | 0 / 0 |
+| PCI mod 30 | 0 % repetidos | 0 % repetidos |
+| Pares de vecinos | 3 912 | 4 810 |
+| PCI mod 3 repetido | 8.8 % | 7.2 % |
+| PCI mod 4 repetido | n/a | 5.3 % |
+| PRACH | Ncs = 13, 838 grupos | Ncs = 23, 12 grupos |
+| Tracking Areas | 9 | 12 |
+
+PCI = 3·N_ID¹ + N_ID², asignado por coloreo de grafo con un solucionador SAT. Las Tracking Areas se obtienen por k-means y quedan balanceadas.
+
+## Estructura del repositorio
+
+```text
 .
-├── 01_ ... 40_*.py          scripts numerados del flujo
-├── run_all.py               flujo principal
+├── 01_… a 22_…                  Preparación GIS: uso del suelo, zona de diseño, DEM, zonas y sitios
+├── 23_rsrp.py                   RSRP, SINR y servidor por píxel
+├── 24_mapas.py                  Mapas de resultados
+├── 25_rsrq_thr.py               RSRQ y throughput
+├── 26_parametros_radio.py       PCI, PRACH, Timing Advance y Tracking Areas
+├── 27_optimizar.py              Optimización por etapas
+├── 28_comparar.py               Comparación antes/después
+├── 29_sensibilidad.py           Análisis de sensibilidad
+├── 30_informe_cobertura.py      Informe de cobertura por rangos
+├── 31_qgis_proyecto.py          Proyecto de QGIS limpio
+├── 32_rasters_vista.py          Rasters de vista para QGIS
+├── 33_exportar_datos.py         Exporta sitios y transmisores en CSV
+├── 34_anexo_latex.py            Tablas de sitios para el informe
+├── 35_cobertura_entre_nodos.py  Multiplicidad, solape y distancia entre sitios
+├── 36_o2i_zonas.py              Cobertura con penetración interior
+├── 37_sinr_criterio.py          Criterio de SINR
+├── 38_reserva_robustez.py       Sitios de reserva
+├── 39_tornado.py                Gráfico tornado de sensibilidad
+├── 40_montecarlo.py             Simulación Monte Carlo de la sombra
+├── run_all.py                   Secuencia de ejecución
+├── requirements.txt             Dependencias con versiones fijadas
 ├── Planificacion_LinkBudget_Proyecto_Final_v5.xlsx
-├── informe/                 informe en LaTeX y PDF final
-├── presentacion/            fuente de la presentación
-├── resultados/              mapas finales de QGIS (PDF y PNG)
-└── datos/
-    ├── *.csv                salidas de la simulación (sectores, plan de radio, sensibilidad, Monte Carlo)
-    ├── mapas/               mapas y gráficos de la simulación
-    └── exportacion/         tablas de transmisores y capas de zonas para QGIS
+├── flujo_metodologico.png / .svg
+├── datos/                       CSV de resultados, plan de radio, mapas y exportación
+├── informe/                     Informe LaTeX, anexos y PDF final
+├── presentacion/                Presentación LaTeX
+└── resultados/                  Mapas de gran formato (PNG y PDF)
 ```
 
-## Alcance y supuestos declarados
+## Cómo reproducir
 
-- El modelo de propagación es estadístico (TR 38.901 UMa): el DEM y el clutter definen zonas y revisan la ubicación de sitios, y no se calcula difracción por relieve.
-- La fracción de usuarios en interior (0.7), la dispersión de retardo del PRACH (T_ds = 1 µs, con sensibilidad a 0.5, 1, 2 y 5 µs), la distancia de correlación de la sombra en Monte Carlo y el umbral de referencia de SINR de −6.7 dB son supuestos de planificación.
-- La pérdida adicional por clutter y los +3 dB de potencia en Z1 son supuestos para contrastar con mediciones de campo y con el límite de potencia del operador.
-- En el PRACH de NR, el valor Ncs = 46 se contrastó con la tabla 6.3.3.1-7 de TS 38.211. El resto de los valores de Ncs, y las tablas de TS 36.211, provienen de fuentes secundarias y quedan por contrastar con la especificación.
-- El criterio mod 4 de NR es un criterio de planificación; su respaldo normativo queda por verificar.
-- El TAC de cada área de seguimiento es un identificador provisional; el valor real lo define el operador.
-- Pendiente como trabajo futuro: calibrar el modelo con mediciones de campo, incorporar DEM y clutter punto a punto, y simular haces de datos dinámicos y MU-MIMO.
+1. Crear un entorno de Python 3.11 e instalar las dependencias:
 
-## Licencia y cita
+   ```powershell
+   pip install -r requirements.txt
+   ```
 
-Consulta [`LICENSE`](LICENSE) y [`CITATION.cff`](CITATION.cff).
+2. Colocar los datos de entrada en `datos/`. Los rasters (`.tif`) y capas `.gpkg` no están en el repositorio por su tamaño; se regeneran con los scripts `01`–`22`.
+3. Ejecutar los scripts en el orden de [`run_all.py`](run_all.py).
 
-Mapas base © colaboradores de OpenStreetMap. Cobertura del suelo: ESA WorldCover 2021. Modelo digital de elevación: Copernicus GLO-30.
+La ruta de datos por defecto es la carpeta `datos/` del repositorio y se cambia con la variable de entorno `PIURA_DATOS`. El script 31 usa las librerías de QGIS, que vienen con QGIS.
+
+## Supuestos declarados
+
+- **T_ds = 1 µs** (dispersión de retardo) para elegir el Ncs de PRACH.
+- **Fracción interior de 0.7** para el escenario O2I combinado.
+- **Distancia de correlación de la sombra** de hasta 200 m en Monte Carlo.
+- **Umbral de SINR de −6.7 dB.**
+- **Massive MIMO de NR** aproximado con 8 haces SSB fijos por sector.
+- Las pérdidas por clutter, los +3 dB de potencia en Z1 y el diagrama vertical de LTE son supuestos de diseño.
+
+**Trabajo futuro:** calibrar el modelo con mediciones de drive test en Piura, incorporar MU-MIMO y beamforming dinámico en NR, y modelar la pérdida por clutter píxel a píxel.
+
+## Equipo
+
+| Integrante | Código |
+|---|---|
+| Segundo Alexander Flores Hernandez | 1332022005 |
+| Anderson Jaret Díaz Valdiviezo | 1332020048 |
+| Juan Zapata La Chira | 1332019093 |
+| Jesús Manuel Santiago Jiménez | 1332022117 |
+| Joseph Emmanuel Bernales Flores | 1332022029 |
+
+Universidad Nacional de Piura · Escuela de Ingeniería Electrónica y Telecomunicaciones · Diciembre de 2026.
+
+## Referencias
+
+- 3GPP TR 38.901, *Study on channel model for frequencies from 0.5 to 100 GHz*.
+- 3GPP TS 36.211, TS 36.300, TS 38.211, TS 38.213, TS 38.300, TS 23.401 y TS 23.501.
+- ITU-R M.2410, *Minimum requirements related to technical performance for IMT-2020 radio interface(s)*.
+- COST Action 231, *Digital mobile radio towards future generation systems*, informe final (1999).
+- W. C. Jakes (ed.), *Microwave Mobile Communications*, 1974.
+- ESA WorldCover 2021 v200 · Copernicus GLO-30 DEM · OpenStreetMap.
