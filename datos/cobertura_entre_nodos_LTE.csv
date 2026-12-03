@@ -1,19 +1,19 @@
 ﻿indicador,valor,unidad
 Area de diseno,90.13,km2
 "Cobertura con al menos 1 sitio (RSRP >= -105 dBm, sin sombra)",100.0,% del area
-Cobertura con al menos 2 sitios distintos,99.7,% del area
-Cobertura con al menos 3 sitios distintos,96.6,% del area
-Cobertura con exactamente 1 sitio,0.3,% del area
-Zona de frontera: mejor y segundo sitio a menos de 3 dB (con mejor >= -105 dBm),18.57,% del area
-Zona de frontera: mejor y segundo sitio a menos de 6 dB (con mejor >= -105 dBm),35.2,% del area
-Solape util de traspaso: segundo sitio >= -105 dBm y a menos de 6 dB del mejor,35.19,% del area
-"Diferencia mejor - segundo sitio, mediana",8.88,dB
-Z1: cobertura con al menos 2 sitios,97.28,% de la zona
-Z2: cobertura con al menos 2 sitios,99.95,% de la zona
+Cobertura con al menos 2 sitios distintos,99.79,% del area
+Cobertura con al menos 3 sitios distintos,97.79,% del area
+Cobertura con exactamente 1 sitio,0.21,% del area
+Zona de frontera: mejor y segundo sitio a menos de 3 dB (con mejor >= -105 dBm),19.69,% del area
+Zona de frontera: mejor y segundo sitio a menos de 6 dB (con mejor >= -105 dBm),37.28,% del area
+Solape util de traspaso: segundo sitio >= -105 dBm y a menos de 6 dB del mejor,37.27,% del area
+"Diferencia mejor - segundo sitio, mediana",8.36,dB
+Z1: cobertura con al menos 2 sitios,97.94,% de la zona
+Z2: cobertura con al menos 2 sitios,100.0,% de la zona
 Z3: cobertura con al menos 2 sitios,100.0,% de la zona
-Sitios en la zona de diseno,257.0,sitios
-"Distancia al sitio vecino mas cercano, mediana",545.33,m
-"Distancia al sitio vecino mas cercano, percentil 5",292.3,m
-"Distancia al sitio vecino mas cercano, percentil 95",851.73,m
-Densidad de sitios,2.85,sitios/km2
-ISD hexagonal equivalente = sqrt(2 / (sqrt(3) * densidad)),636.37,m
+Sitios en la zona de diseno,275.0,sitios
+"Distancia al sitio vecino mas cercano, mediana",419.63,m
+"Distancia al sitio vecino mas cercano, percentil 5",186.9,m
+"Distancia al sitio vecino mas cercano, percentil 95",827.51,m
+Densidad de sitios,3.05,sitios/km2
+ISD hexagonal equivalente = sqrt(2 / (sqrt(3) * densidad)),615.19,m
