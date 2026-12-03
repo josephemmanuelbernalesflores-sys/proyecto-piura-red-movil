@@ -14,7 +14,8 @@
 %%    mapa_RSRP_LTE.png, mapa_RSRP_NR.png, mapa_SINR_LTE.png, mapa_SINR_NR.png,
 %%    mapa_RSRQ_LTE.png, mapa_RSRQ_NR.png, mapa_THR_LTE.png, mapa_THR_NR.png,
 %%    cdf_RSRP_LTE.png, cdf_RSRP_NR.png, comparacion_LTE.png, comparacion_NR.png,
-%%    hist_LTE.png, hist_NR.png, mapa_servidor_LTE.png, mapa_servidor_NR.png
+%%    hist_LTE.png, hist_NR.png, mapa_servidor_LTE.png, mapa_servidor_NR.png,
+%%    mapa_detalle_pci_LTE.png, tornado_sensibilidad.png, montecarlo_LTE.png, montecarlo_NR.png
 %%  OPCIONALES: logo_unp.png, logo_ciencias.png, excel_linkbudget.png, excel_zonas.png,
 %%    excel_optimizacion.png, anexo_LTE.tex, anexo_NR.tex (los genera 34_anexo_latex.py).
 %%  DATOS A COMPLETAR: seccion "DATOS DEL INFORME" (antes de \begin{document}).
@@ -110,7 +111,7 @@
 \titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
 \pretocmd{\section}{\needspace{9\baselineskip}}{}{}
 \pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{3}
 
 %% ------------------- INDICES (compactos) -----------------------------
@@ -192,6 +193,38 @@
   \caption{#6}\label{#7}\fuente{#8}
   \end{figure}}
 
+% Dos imagenes apiladas en un flotante compacto (no ocupa pagina completa)
+\newcommand{\figdos}[8][0.7]{%
+  \begin{figure}[!htbp]\centering
+  \begin{subfigure}[t]{\linewidth}\centering
+    \IfFileExists{#2}{\includegraphics[width=#1\linewidth,height=0.22\textheight,keepaspectratio]{#2}}%
+    {\fbox{\parbox{0.9\linewidth}{\centering\small\vspace{1cm}[Falta \detokenize{#2}]\vspace{1cm}}}}
+    \caption{#4}
+  \end{subfigure}\par\vspace{3pt}
+  \begin{subfigure}[t]{\linewidth}\centering
+    \IfFileExists{#3}{\includegraphics[width=#1\linewidth,height=0.22\textheight,keepaspectratio]{#3}}%
+    {\fbox{\parbox{0.9\linewidth}{\centering\small\vspace{1cm}[Falta \detokenize{#3}]\vspace{1cm}}}}
+    \caption{#5}
+  \end{subfigure}
+  \caption{#6}\label{#7}\fuente{#8}
+  \end{figure}}
+
+% Dos imagenes lado a lado (LTE a la izquierda, NR a la derecha), flotante compacto
+\newcommand{\figpar}[8][0.49]{%
+  \begin{figure}[!htbp]\centering
+  \begin{subfigure}[t]{#1\linewidth}\centering
+    \IfFileExists{#2}{\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{#2}}%
+    {\fbox{\parbox{0.9\linewidth}{\centering\small\vspace{1cm}[Falta \detokenize{#2}]\vspace{1cm}}}}
+    \caption{#4}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{#1\linewidth}\centering
+    \IfFileExists{#3}{\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{#3}}%
+    {\fbox{\parbox{0.9\linewidth}{\centering\small\vspace{1cm}[Falta \detokenize{#3}]\vspace{1cm}}}}
+    \caption{#5}
+  \end{subfigure}
+  \caption{#6}\label{#7}\fuente{#8}
+  \end{figure}}
+
 \newtcolorbox{clave}[1][]{enhanced,breakable,colback=azulclaro,colframe=azul,
   boxrule=0.6pt,arc=2mm,left=6pt,right=6pt,top=3pt,bottom=3pt,
   fonttitle=\bfseries\small,borderline west={2.5pt}{0pt}{naranja},#1}
@@ -212,7 +245,7 @@
 \newcommand{\Curso}{Comunicaciones Móviles}
 \newcommand{\Docente}{Ing. José Ericson Ibañez Facundo}
 \newcommand{\Ciclo}{X}
-\newcommand{\FechaEntrega}{Noviembre de 2026}
+\newcommand{\FechaEntrega}{Diciembre de 2026}
 \newcommand{\Ciudad}{Piura Metropolitana (Piura, Castilla y Veintiséis de Octubre)}
 \newcommand{\RepoURL}{https://github.com/josephemmanuelbernalesflores-sys/proyecto-piura-red-movil}
 \newcommand{\integrante}[2]{& #1 & #2 \\}
@@ -295,15 +328,13 @@
 
 \section*{2. Resumen (Abstract)}
 \addcontentsline{toc}{section}{2. Resumen (Abstract)}
-Se diseñó, dimensionó y simuló una red móvil híbrida 4G LTE (1800 MHz) y 5G NR (3.5 GHz, Massive MIMO) para Piura Metropolitana (zona de diseño de 90.1 km$^2$, unos 520\,000 habitantes), con herramientas libres (QGIS y Python). El dimensionamiento teórico, con 3GPP TR 38.901 UMa y pérdida de penetración O2I, da radios de celda de 573 m (LTE) y 514 m (NR), con 257 eNB y 334 gNB. En la simulación, con los sitios ubicados sobre el mapa, la zona de cálculo (diseño más 2 km) incluye 410 sitios LTE y 533 NR (237 y 322 en la zona de diseño). Tras la optimización (rotación de azimut de 30°, tilt y +3 dB de potencia en el núcleo urbano), la cobertura de área con RSRP $\geq -105$ dBm, incluida la sombra log-normal, es 96.6 \% en LTE y 98.4 \% en NR, frente a la meta de 95 \%. El percentil 5 del SINR a carga completa es $-2.6$ dB (LTE) y $-3.1$ dB (NR). El plan de radio no presenta colisiones ni confusiones de PCI y agrupa los sitios en 9 y 12 áreas de seguimiento. Se declaran los supuestos y las limitaciones del modelo.
+Se diseñó, dimensionó y simuló una red móvil híbrida 4G LTE (1800 MHz) y 5G NR (3.5 GHz, Massive MIMO) para Piura Metropolitana (90.1 km$^2$, unos 520\,000 habitantes) con QGIS y Python. El dimensionamiento teórico (3GPP TR 38.901 UMa, pérdida O2I) da radios de 573 m (LTE) y 514 m (NR), con 257 eNB y 334 gNB. La zona de diseño simulada contiene 275 sitios LTE (257 más 18 de reserva) y 334 NR. Tras la optimización (rotación de azimut de 30° y +3 dB en el núcleo urbano), la cobertura de área con RSRP $\geq -105$ dBm, con sombra log-normal, es 97.6 \% en LTE y 98.6 \% en NR, frente a la meta de 95 \%; LTE se mantiene sobre 95 \% en las nueve variantes de sensibilidad, con margen fino. Con 70 \% supuesto de usuarios en interior, la cobertura combinada baja a 72.2 \% (LTE) y 75.4 \% (NR). El plan de radio no tiene colisiones ni confusiones de PCI y agrupa los sitios en 9 y 12 áreas de seguimiento. Se declaran supuestos y limitaciones.
 
 \textbf{Palabras clave:} 4G LTE, 5G NR, Massive MIMO, link budget, RSRP, SINR, PCI, PRACH, QGIS, Piura.
 
-\clearpage
+\vspace{10pt}
 \renewcommand{\contentsname}{Índice general}
-{\setstretch{1.0}\tableofcontents
-\listoffigures
-\listoftables}
+{\setstretch{1.0}\tableofcontents}
 
 \clearpage
 \pagenumbering{arabic}
@@ -381,7 +412,7 @@ La densidad media es 5\,778 hab/km$^2$ (520\,000 hab. en 90 km$^2$). Para difere
 La demanda se estimó a partir de datos del regulador. Con un consumo de 25.06 GB/mes por teléfono y una penetración de 95.8 \% \citep{osiptel}, una cuota de mercado supuesta de 30 \% (unos 149\,000 usuarios del operador simulado) y una hora cargada que concentra el 7 \% del tráfico diario (supuesto de ingeniería), el tráfico por usuario en hora cargada resulta de 116.9 kbps en bajada (90 \% del volumen es bajada, supuesto). Se supuso un crecimiento anual de 14 \% durante un horizonte de 3 años, es decir, un factor de 1.48.
 
 \subsection{Herramientas y alcance}
-La simulación se realizó con software libre: QGIS 3.44 para los datos geográficos y la presentación de mapas, y Python (numpy, rasterio, geopandas, pysat, scikit-learn) para el cálculo de RSRP, SINR, RSRQ y throughput, la optimización y el plan de radio. El dimensionamiento teórico se hizo en una hoja de Excel con fórmulas vivas (15 hojas originales más hojas de simulación, optimización, sensibilidad, plan de radio, auditoría y limitaciones). Todos los scripts (numerados del 01 al 34), los CSV de resultados y las capas GIS ligeras están en el repositorio del proyecto (Sección~\ref{sec:anexos}).
+La simulación se realizó con software libre: QGIS 3.44 para los datos geográficos y la presentación de mapas, y Python (numpy, rasterio, geopandas, pysat, scikit-learn) para el cálculo de RSRP, SINR, RSRQ y throughput, la optimización y el plan de radio. El dimensionamiento teórico se hizo en una hoja de Excel con fórmulas vivas (15 hojas originales más hojas de simulación, optimización, sensibilidad, plan de radio, auditoría y limitaciones). Todos los scripts (numerados del 01 al 40), los CSV de resultados y las capas GIS ligeras están en el repositorio del proyecto (Sección~\ref{sec:anexos}).
 
 %% =====================================================================
 %%  4. MARCO TEORICO Y NORMATIVA
@@ -455,9 +486,9 @@ La red LTE se compone de la red de acceso E-UTRAN (eNodeB) y el núcleo de paque
 \textbf{RSRP} es la potencia media de una señal de referencia (por elemento de recurso); es el indicador de cobertura y el que la consigna fija en $-105$ dBm en el borde. \textbf{SINR} es la relación entre la señal servidora y la suma de interferencia y ruido. \textbf{RSRQ} relaciona RSRP con la potencia total recibida en el ancho de banda; a carga completa se obtiene como $RSRQ = \tfrac{1}{12}\,\tfrac{SINR}{1+SINR}$, cuyo máximo teórico es $-10.8$ dB. El \textbf{throughput} se estima con una capacidad de Shannon con eficiencia reducida (Sección~\ref{sec:modelo}).
 
 \subsection{Planificación de parámetros de radio}
-El \textbf{PCI} identifica la capa física de una celda: $PCI = 3\,N_{ID}^{(1)} + N_{ID}^{(2)}$, con $N_{ID}^{(2)}\in\{0,1,2\}$ (secuencia PSS) y $N_{ID}^{(1)}$ entre 0 y 167 en LTE (504 PCI) y entre 0 y 335 en NR (1008 PCI) \citep{ts36211,ts38211}. Dos celdas vecinas no deben tener el mismo PCI (\emph{colisión}) y una celda no debe tener dos vecinas con el mismo PCI (\emph{confusión}). Se busca además evitar el mismo PCI mod~3 entre vecinas (mismo PSS), mod~6 (desplazamiento de las señales de referencia en LTE) y mod~30 (grupo de secuencia de las señales de referencia de subida en LTE); en NR se considera también mod~4 como criterio blando (DM-RS del PBCH).
+El \textbf{PCI} identifica la capa física de una celda: $PCI = 3\,N_{ID}^{(1)} + N_{ID}^{(2)}$, con $N_{ID}^{(2)}\in\{0,1,2\}$ (secuencia PSS) y $N_{ID}^{(1)}$ entre 0 y 167 en LTE (504 PCI) y entre 0 y 335 en NR (1008 PCI) \citep{ts36211,ts38211}. Dos celdas vecinas no deben tener el mismo PCI (\emph{colisión}) y una celda no debe tener dos vecinas con el mismo PCI (\emph{confusión}). Se busca además evitar el mismo PCI mod~3 entre vecinas (mismo PSS), mod~6 (desplazamiento de las señales de referencia en LTE) y mod~30 (grupo de secuencia de las señales de referencia de subida en LTE); en NR se considera también mod~4 como criterio blando de planificación (relacionado con el DM-RS del PBCH; sin sustento normativo verificado).
 
-Las \textbf{secuencias PRACH} son de Zadoff--Chu, de longitud 839 (formatos largos) o 139 (formatos cortos de NR). Cada celda debe disponer de 64 preámbulos, que se obtienen con desplazamientos cíclicos $N_{CS}$ de una o varias raíces: con $N_{CS}=13$ una sola raíz de LTE da los 64 preámbulos, y con $N_{CS}=46$ cada raíz corta de NR da $\lfloor 139/46\rfloor = 3$ preámbulos, por lo que se necesitan 22 raíces por celda. Las raíces se reutilizan entre celdas lejanas \citep{ts36211,ts38211}. El \textbf{Timing Advance} compensa el retardo de ida y vuelta, $N_{TA}=\lceil 2d/(c\,T_{paso})\rceil$, con un paso de 0.521 $\mu$s en LTE y 0.260 $\mu$s en NR a 30 kHz \citep{ts38213}. Las \textbf{áreas de seguimiento} (TA) agrupan celdas para el \emph{paging}; una lista de TA (TAL) se asigna al usuario.
+Las \textbf{secuencias PRACH} son de Zadoff--Chu, de longitud 839 (formatos largos) o 139 (formatos cortos de NR). Cada celda debe disponer de 64 preámbulos, que se obtienen con desplazamientos cíclicos $N_{CS}$ de una o varias raíces: con $N_{CS}=13$ una sola raíz de LTE da los 64 preámbulos, y con $N_{CS}=23$ (el valor que resulta en este proyecto, Sección~\ref{sec:radio}) cada raíz corta de NR da $\lfloor 139/23\rfloor = 6$ preámbulos, por lo que se necesitan 11 raíces por celda. Las raíces se reutilizan entre celdas lejanas \citep{ts36211,ts38211}. El \textbf{Timing Advance} compensa el retardo de ida y vuelta, $N_{TA}=\lceil 2d/(c\,T_{paso})\rceil$, con un paso de 0.521 $\mu$s en LTE y 0.260 $\mu$s en NR a 30 kHz \citep{ts38213}. Las \textbf{áreas de seguimiento} (TA) agrupan celdas para el \emph{paging}; una lista de TA (TAL) se asigna al usuario.
 
 %% =====================================================================
 %%  5. DIMENSIONAMIENTO TEORICO
@@ -544,7 +575,7 @@ La verificación de la cobertura de área con el modelo de Reudink/Jakes \citep{
 \section{Diseño, simulación RF y análisis de cobertura}\label{sec:sim}
 
 \subsection{Metodología}
-La Figura~\ref{fig:flujo} resume el flujo metodológico de la planificación, con una decisión de cumplimiento: si la cobertura de área no alcanza el 95 \%, se aplica la optimización de RF y se vuelve a simular.
+La Figura~\ref{fig:flujo} resume el flujo metodológico de la planificación, con una decisión de cumplimiento: si la cobertura de área no alcanza el 95 \%, se aplica la optimización de RF y se vuelve a simular. En lugar de Atoll, y con la aceptación del docente, la simulación se realizó con software libre (QGIS y Python, Sección~3.4).
 
 \begin{figure}[p]\centering
 \IfFileExists{flujo_metodologico.png}{\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{flujo_metodologico.png}}%
@@ -554,12 +585,12 @@ La Figura~\ref{fig:flujo} resume el flujo metodológico de la planificación, co
 \end{figure}
 
 \subsection{Cartografía y zona de cómputo}
-Las capas GIS son: el DEM Copernicus GLO-30, el uso del suelo ESA WorldCover 2021 (resumido a la clase dominante en la malla de 25 m) y la cartografía de OpenStreetMap. La \textbf{zona de cómputo} es la zona de cálculo de 196.7 km$^2$ (diseño más 2 km de colchón) y las métricas de cobertura se calculan solo sobre los 90.1 km$^2$ de la zona de diseño. La Figura~\ref{fig:qgis} muestra el proyecto de QGIS con ambas zonas, los sitios NR y la cobertura.
+Las capas GIS son: el DEM Copernicus GLO-30, el uso del suelo ESA WorldCover 2021 (resumido a la clase dominante en la malla de 25 m) y la cartografía de OpenStreetMap. La \textbf{zona de cómputo} es la zona de cálculo de 196.7 km$^2$ (diseño más 2 km de colchón) y las métricas de cobertura se calculan solo sobre los 90.1 km$^2$ de la zona de diseño. La Figura~\ref{fig:qgis} muestra el mapa final de QGIS con los sitios LTE por origen y el SINR a carga completa.
 
-\fig[0.95\linewidth]{captura_qgis.png}{Proyecto de QGIS: zona de diseño (trazo continuo), zona de cálculo (trazo discontinuo), sitios y sectores.}{fig:qgis}{Captura de QGIS 3.44 (EPSG:32717). Elaboración propia.}
+\fig[0.95\linewidth]{captura_qgis.png}{Mapa final de QGIS (LTE): SINR a carga completa con los sitios por origen; los de reserva se muestran en rojo.}{fig:qgis}{QGIS 3.44 (EPSG:32717), cartografía de OpenStreetMap. Elaboración propia. SINR a carga completa (caso pesimista); con la carga del Excel, el 97.8 \% del área de diseño alcanza SINR $\geq 0$ dB.}
 
 \subsection{Ubicación de sitios, alturas, azimuts y tilts}
-Los sitios se ubicaron con una retícula hexagonal por zona, con la distancia entre sitios ajustada para reproducir el número de sitios del dimensionamiento (Z1: 292 m; Z2: 828 m; Z3: 852 m), más una capa de colchón. Se eliminaron los sitios que quedaron a menos de la mitad de la distancia local entre sitios de otro sitio ya aceptado: para LTE se pasó de 430 a 410 sitios (en la zona de diseño, de 257 a 237) y la distancia mínima entre sitios resultó de 292 m. Se revisó la clase de suelo de cada sitio y se movió 57 m el único sitio LTE de la zona de diseño que caía sobre agua. Las alturas de antena son de 30 m (supuesto, ver Sección~\ref{sec:sens}); los sitios son trisectorizados con azimuts nominales de 0°, 120° y 240° y un tilt inicial por sector.
+Los sitios se ubicaron con una retícula hexagonal por zona, con la distancia entre sitios ajustada para reproducir el número de sitios del dimensionamiento (Z1: 292 m; Z2: 828 m; Z3: 852 m), más una capa de colchón. Se eliminaron los sitios que quedaron a menos de la mitad de la distancia local entre sitios de otro sitio ya aceptado: para LTE se pasó de 430 a 410 sitios (en la zona de diseño, de 257 a 237). Se revisó la clase de suelo de cada sitio y se movió 57 m el único sitio LTE de la zona de diseño que caía sobre agua. Como la eliminación dejó la zona de diseño por debajo de los 257 y 334 sitios del dimensionamiento (237 en LTE y 322 en NR), se completaron 20 sitios LTE y 12 NR hasta recuperar esas cifras. Por último, como el margen de LTE frente a los supuestos es fino (Sección~\ref{sec:sens}), se añadieron 18 sitios de reserva en LTE (6 en Z1, 11 en Z2 y 1 en Z3); en NR no se añadieron reservas. La zona de diseño queda con \textbf{275 sitios LTE y 334 NR}, y la zona de cálculo, con el colchón, con 448 y 545 sitios. La distancia al vecino más cercano tiene una mediana de 420 m en LTE y de 245 m en NR; esta última coincide con la distancia entre sitios de la malla de Z1. Las alturas de antena son de 30 m (supuesto, ver Sección~\ref{sec:sens}); los sitios son trisectorizados con azimuts nominales de 0°, 120° y 240° y un tilt inicial por sector.
 
 \begin{table}[!htbp]
   \centering\small
@@ -575,16 +606,17 @@ Los sitios se ubicaron con una retícula hexagonal por zona, con la distancia en
     Separación de subportadoras & 15 kHz & 30 kHz \\
     Potencia Tx / ganancia / feeder & 46 dBm / 18 dBi / 0.5 dB & 53 dBm / 21 dBi / 0 dB \\
     Diagrama de antena & Sector de 65°, vertical supuesto & 8 haces SSB por sector (Massive MIMO) \\
-    Sitios en zona de cálculo (en diseño) & 410 (237) & 533 (322) \\
-    Sectores & 1\,230 & 1\,599 \\
+    Sitios en zona de cálculo (en diseño) & 448 (275) & 545 (334) \\
+    Sitios de reserva (en diseño) & 18 & 0 \\
+    Sectores & 1\,344 & 1\,635 \\
     Altura BS / UE & 30 m / 1.5 m & 30 m / 1.5 m \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia. Los 257 y 334 sitios del dimensionamiento se reducen a 237 y 322 en la zona de diseño tras eliminar los sitios redundantes en las fronteras de zona (Sección 6.3).}
+  \fuente{Elaboración propia. Los 257 y 334 sitios del dimensionamiento se mantienen en la zona de diseño tras completar los sitios eliminados en las fronteras de zona; en LTE se suman 18 sitios de reserva (Sección 6.3).}
 \end{table}
 
 \subsection{Antenas y Massive MIMO}
-En LTE se usa un diagrama de sector de 65° de ancho de haz horizontal, con un diagrama vertical supuesto. En NR, la estación usa un arreglo planar de 4$\times$4 subarreglos con separación de 0.5$\lambda$, sobre el elemento de antena del TR 38.901 (65°, $A_m=30$ dB, $SLA_V=30$ dB); cada sector transmite \textbf{8 haces SSB fijos}, espaciados 15° en horizontal, y cada punto del mapa se asocia al haz de mayor señal. El número máximo de 8 bloques SSB corresponde a la banda de 3 a 6 GHz según la documentación técnica consultada y la TS 38.213; la ganancia pico del haz, 21 dBi, es la ``ganancia efectiva del haz SSB'' del Excel. Es una \textbf{aproximación}: no se simulan haces de datos dinámicos ni MU-MIMO, y la mayor cobertura que da un haz frente al sector fijo (98.4 \% frente a 98.0 \% en el modelo) es un efecto del modelo y no una mejora de la red.
+En LTE se usa un diagrama de sector de 65° de ancho de haz horizontal, con un diagrama vertical supuesto. En NR, la estación usa un arreglo planar de 4$\times$4 subarreglos con separación de 0.5$\lambda$, sobre el elemento de antena del TR 38.901 (65°, $A_m=30$ dB, $SLA_V=30$ dB); cada sector transmite \textbf{8 haces SSB fijos}, espaciados 15° en horizontal, y cada punto del mapa se asocia al haz de mayor señal. El número máximo de 8 bloques SSB corresponde a la banda de 3 a 6 GHz según la documentación técnica consultada y la TS 38.213; la ganancia pico del haz, 21 dBi, es la ``ganancia efectiva del haz SSB'' del Excel. Es una \textbf{aproximación}: no se simulan haces de datos dinámicos ni MU-MIMO, y la mayor cobertura que da un haz frente al sector fijo es un efecto del modelo y no una mejora de la red.
 
 \subsection{Modelo de simulación}\label{sec:modelo}
 En cada píxel $p$ de 25 m y para cada sector $s$ se calcula el RSRP como
@@ -603,23 +635,23 @@ SINR_p = \frac{RSRP_{p,s^\ast}}{\sum_{s\neq s^\ast} RSRP_{p,s} + N_{RE}}, \qquad
 
 con $\Delta f$ la separación de subportadoras y $NF_{UE}=7$ dB. El throughput máximo por usuario es $\min\{0.6\,\log_2(1+SINR),\,\eta_{max}\}\cdot B$, con $\eta_{max}=4.4$ bit/s/Hz (LTE) y 7.4 bit/s/Hz (NR), y $B$ el ancho de banda ocupado (\textbf{supuesto}: eficiencia de 0.6 de Shannon).
 
-\textbf{Tres métricas de cobertura.} Como el RSRP de un píxel tiene sombra aleatoria de desviación $\sigma$, se reporta (1) el porcentaje de área con RSRP mediano $\geq-105$ dBm (sin sombra, como una predicción determinista), (2) la \textbf{cobertura de área con sombra}, $\overline{\Phi\big((RSRP+105)/\sigma\big)}$ promediada sobre la zona de diseño, comparable con el valor de Reudink del Excel, y (3) el porcentaje de área donde la probabilidad de cobertura puntual es al menos de 90 \%. La métrica (2) se toma como indicador principal de cumplimiento del 95 \%.
+\textbf{Tres métricas de cobertura.} Como el RSRP de un píxel tiene sombra aleatoria de desviación $\sigma$, se reporta (1) el porcentaje de área con RSRP mediano $\geq-105$ dBm (sin sombra, como una predicción determinista), (2) la \textbf{cobertura de área con sombra}, $\overline{\Phi\big((RSRP+105)/\sigma\big)}$ promediada sobre la zona de diseño, comparable con el valor de Reudink del Excel, y (3) el porcentaje de área donde la probabilidad de cobertura puntual es al menos de 90 \%. La métrica (2) se toma como indicador principal de cumplimiento del 95 \%; la (3) es un criterio de barrera por píxel y varía mucho más que la (2) cuando cambian los supuestos (Sección~\ref{sec:sens}).
 
 \subsection{Mapas de RSRP}
-Las Figuras~\ref{fig:rsrp} y~\ref{fig:sinr} muestran los mapas de RSRP y SINR de la red optimizada sobre la zona de diseño (resultados de la Sección~\ref{sec:opt}). El percentil 5 del RSRP es $-95.1$ dBm en LTE y $-92.0$ dBm en NR, y las medianas son $-88.2$ y $-85.4$ dBm; ningún píxel de la zona de diseño queda por debajo de $-105$ dBm en el caso mediano.
+Las Figuras~\ref{fig:rsrp} y~\ref{fig:sinr} muestran los mapas de RSRP y SINR de la red optimizada sobre la zona de diseño (resultados de la Sección~\ref{sec:opt}). El percentil 5 del RSRP es $-93.3$ dBm en LTE y $-91.5$ dBm en NR, y las medianas son $-87.0$ y $-85.0$ dBm; ningún píxel de la zona de diseño queda por debajo de $-105$ dBm en el caso mediano.
 
 \figvert{mapa_RSRP_LTE.png}{mapa_RSRP_NR.png}{LTE 1800 MHz}{NR 3.5 GHz}{Mapas de RSRP (dBm) de la zona de diseño.}{fig:rsrp}{Elaboración propia (QGIS y Python). Red optimizada; malla de 25 m.}
 
 \subsection{Mapas de SINR, RSRQ y throughput}
-El SINR se calculó a carga completa; por eso sus valores bajos no indican interferencia anormal, sino el caso pesimista de planificación. Con la carga media del Excel (46.6 \% en LTE y 2.5 \% en NR), el percentil 5 del SINR sube a 0.7 dB en LTE y 12.8 dB en NR; la carga de NR proviene del Excel y es baja, por lo que se usa solo como cota superior. Ninguna zona de la zona de diseño queda con SINR inferior a $-10$ dB.
+El SINR se calculó a carga completa; por eso sus valores bajos no indican interferencia anormal, sino el caso pesimista de planificación. Con la carga media del Excel (46.6 \% en LTE y 2.5 \% en NR), el percentil 5 del SINR sube a 0.7 dB en LTE y 13.0 dB en NR; la carga de NR proviene del Excel y es baja, por lo que se usa solo como cota superior. Ninguna zona de la zona de diseño queda con SINR inferior a $-10$ dB.
 
-\figvert{mapa_SINR_LTE.png}{mapa_SINR_NR.png}{LTE}{NR}{Mapas de SINR (dB) a carga completa.}{fig:sinr}{Elaboración propia. SINR a carga completa (caso pesimista).}
+\figvert{mapa_SINR_LTE.png}{mapa_SINR_NR.png}{LTE}{NR}{Mapas de SINR (dB) a carga completa.}{fig:sinr}{Elaboración propia. SINR a carga completa (caso pesimista). Con la carga del Excel, el 97.8 \% del área de diseño en LTE alcanza SINR $\geq 0$ dB (Tabla~\ref{tab:sinrcrit}).}
 
-\figvert{mapa_RSRQ_LTE.png}{mapa_RSRQ_NR.png}{LTE}{NR}{Mapas de RSRQ (dB) a carga completa.}{fig:rsrq}{Elaboración propia. El máximo teórico a carga completa es $-10.8$ dB.}
+\figpar{mapa_RSRQ_LTE.png}{mapa_RSRQ_NR.png}{LTE}{NR}{Mapas de RSRQ (dB) a carga completa.}{fig:rsrq}{Elaboración propia. El máximo teórico a carga completa es $-10.8$ dB.}
 
-\figvert{mapa_THR_LTE.png}{mapa_THR_NR.png}{LTE}{NR}{Mapas del throughput máximo por usuario (Mbps).}{fig:thr}{Elaboración propia. Shannon con eficiencia 0.6 y topes de eficiencia espectral (supuesto).}
+\figpar{mapa_THR_LTE.png}{mapa_THR_NR.png}{LTE}{NR}{Mapas del throughput máximo por usuario (Mbps).}{fig:thr}{Elaboración propia. Shannon con eficiencia 0.6 y topes de eficiencia espectral (supuesto).}
 
-Los percentiles 5/50/95 del RSRQ son $-15.3$/$-12.3$/$-10.9$ dB en LTE y $-15.7$/$-12.3$/$-10.9$ dB en NR. El throughput máximo por usuario (percentiles 5/50/95) es de 6.8/18.8/52.5 Mbps en LTE y de 33.7/102.1/332.8 Mbps en NR. Son valores teóricos de un solo usuario ocupando todo el ancho de banda, y no el rendimiento medio de la red cargada.
+Los percentiles 5/50/95 del RSRQ son $-15.3$/$-12.3$/$-11.0$ dB en LTE y $-15.6$/$-12.3$/$-10.9$ dB en NR. El throughput máximo por usuario (percentiles 5/50/95) es de 6.9/18.7/49.2 Mbps en LTE y de 34.6/102.8/330.1 Mbps en NR. Estos percentiles se obtuvieron aplicando las expresiones de RSRQ y de throughput a los percentiles de SINR, porque ambas son funciones crecientes del SINR. Son valores teóricos de un solo usuario ocupando todo el ancho de banda, y no el rendimiento medio de la red cargada.
 
 \subsection{Distribución del servidor}
 La Figura~\ref{fig:serv} muestra la celda servidora de cada píxel (un color por PCI), que permite revisar la forma de las celdas y la coherencia de los sitios con el plan de radio.
@@ -632,7 +664,7 @@ La Figura~\ref{fig:serv} muestra la celda servidora de cada píxel (un color por
 \section{Planificación de parámetros radio}\label{sec:radio}
 
 \subsection{Asignación de PCI}
-Las celdas vecinas se determinaron con la distribución del servidor: dos sectores son vecinos si sus zonas de servicio se tocan en al menos 3 píxeles, y los sectores de un mismo sitio también se consideran vecinos. Se obtuvieron 3\,587 pares de vecinas en LTE y 4\,726 en NR (grado medio de 5.8 y 5.9). El $N_{ID}^{(2)}$ se asignó como un coloreo de tres colores del grafo de vecindad, resuelto con un solucionador SAT (algoritmo Glucose, \texttt{pysat}) que añade las aristas de las vecinas más fuertes a las más débiles; luego se asignó $N_{ID}^{(1)}$ para evitar colisiones, confusiones y coincidencias de mod~30. Un coloreo perfecto con tres colores no existe en un grafo con este grado medio, por lo que algunos pares de vecinas débiles (frontera de pocos píxeles) comparten mod~3; esto se declara como limitación.
+Las celdas vecinas se determinaron con la distribución del servidor: dos sectores son vecinos si sus zonas de servicio se tocan en al menos 3 píxeles, y los sectores de un mismo sitio también se consideran vecinos. Se obtuvieron 3\,912 pares de vecinas en LTE y 4\,810 en NR (grado medio de 5.8 y 5.9). El $N_{ID}^{(2)}$ se asignó como un coloreo de tres colores del grafo de vecindad, resuelto con un solucionador SAT (algoritmo Glucose, \texttt{pysat}) que añade las aristas de las vecinas más fuertes a las más débiles; después, una búsqueda local con recocido frío redujo los pares con mod~3 repetido de 437 a 345 en LTE y de 487 a 344 en NR. Luego se asignó $N_{ID}^{(1)}$ para evitar colisiones, confusiones y coincidencias de mod~30, y un refinamiento posterior bajó los pares con mod~6 repetido (LTE) de 13 a 7 y los de mod~4 repetido (NR) de 407 a 255. Un coloreo perfecto con tres colores no existe en un grafo con este grado medio, por lo que algunos pares de vecinas débiles (frontera de pocos píxeles) comparten mod~3; esto se declara como limitación. La Figura~\ref{fig:pcidet} muestra un detalle de la asignación en LTE.
 
 \begin{table}[!htbp]
   \centering\small
@@ -643,24 +675,46 @@ Las celdas vecinas se determinaron con la distribución del servidor: dos sector
     \toprule
     \rowcolor{azul}\cab{Indicador} & \cab{LTE} & \cab{NR} \\
     \midrule
-    Sectores / pares de vecinas & 1\,230 / 3\,587 & 1\,599 / 4\,726 \\
-    PCI distintos usados (de 504 / 1\,008) & 22 & 42 \\
+    Sectores / pares de vecinas & 1\,344 / 3\,912 & 1\,635 / 4\,810 \\
+    PCI distintos usados (de 504 / 1\,008) & 23 & 54 \\
     \textbf{Colisiones de PCI (vecinas con el mismo PCI)} & \textbf{0} & \textbf{0} \\
     \textbf{Confusiones de PCI} & \textbf{0 celdas} & \textbf{0 celdas} \\
     Vecinas con igual PCI mod 30 & 0 & 0 \\
-    Vecinas con igual PCI mod 3 (todas) & 408 (11.4 \%) & 477 (10.1 \%) \\
-    \quad de ellas, con contacto $\geq 20$ px ($\approx 500$ m) & 1 de 1\,446 & 3 de 1\,783 \\
-    Vecinas con igual PCI mod 6 (LTE) / mod 4 (NR) & 23 (0.6 \%) & 382 (8.1 \%) \\
+    Vecinas con igual PCI mod 3 (todas) & 345 (8.8 \%) & 344 (7.2 \%) \\
+    \quad de ellas, con contacto $\geq 10$ px ($\approx 250$ m) & 187 de 3\,113 (6.0 \%) & 190 de 3\,666 (5.2 \%) \\
+    \quad de ellas, con contacto $\geq 20$ px ($\approx 500$ m) & 2 de 1\,585 (0.1 \%) & 4 de 1\,818 (0.2 \%) \\
+    Vecinas con igual PCI mod 6 (LTE) / mod 4 (NR) & 7 (0.2 \%) & 255 (5.3 \%) \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia (script de parámetros de radio). El umbral de 20 px (unos 500 m de contacto) para definir las vecinas relevantes es un supuesto fijado después de ver los resultados.}
+  \fuente{Elaboración propia (script de parámetros de radio). Los umbrales de 10 y 20 px (unos 250 y 500 m de contacto) para definir las vecinas relevantes son supuestos. El mod 3 repetido ponderado por la longitud de contacto es 9.2 \% (LTE) y 7.8 \% (NR).}
 \end{table}
 
+\fig[0.78\linewidth]{mapa_detalle_pci_LTE.png}{Detalle de la asignación de PCI en LTE (acercamiento a escala 1:10\,000) con los sitios, incluidos los de reserva.}{fig:pcidet}{Elaboración propia (QGIS). Las etiquetas pueden no quedar junto a su sector y alguna se omite por solape; el PCI de cada sector está en el archivo \texttt{parametros\_radio\_LTE.csv} del repositorio.}
+
 \subsection{Raíces PRACH (Zadoff--Chu) y $N_{CS}$}
-En LTE se dispone de 838 índices lógicos de raíz y cada celda usa una raíz con $N_{CS}=13$, de modo que se formaron grupos de raíces y se asignaron de modo que ninguna vecina comparte grupo (0 conflictos a un salto ni a dos saltos) y la distancia mínima de reutilización de un mismo grupo es de 6\,848 m. En NR, con formato corto ($L=139$), $N_{CS}=46$ y 22 raíces por celda, solo caben \textbf{6 grupos} ($\lfloor 138/22\rfloor$); se asignaron sin conflictos entre vecinas directas (0 a un salto), pero con 1\,621 pares a dos saltos que reutilizan el grupo y una distancia mínima de reutilización de 245 m. Es una limitación del formato corto con celdas pequeñas; los valores de $N_{CS}=46$ y de los 6 grupos son un \textbf{supuesto} de planificación que debe contrastarse con la tabla de $N_{CS}$ de TS 38.211 (\S6.3.3.1).
+En LTE se dispone de 838 índices lógicos de raíz. El radio de servicio de los sectores (distancia p99 de cada sector en la zona de diseño) tiene un percentil 95 de 544 m (máximo 636 m); con $\Delta f_{RA}=1.25$ kHz, 2 muestras de guarda y cualquier dispersión de retardo de 0 a 5 $\mu$s, el $N_{CS}$ mínimo es 13. Con $N_{CS}=13$ cada celda usa una sola raíz y hay 838 grupos de reutilización; se asignaron de modo que ninguna vecina comparte grupo (0 conflictos a un salto ni a dos saltos) y la distancia mínima de reutilización de un mismo grupo es de 6\,564 m.
+
+En NR, con formato corto ($L=139$) y $\Delta f_{RA}=30$ kHz, el $N_{CS}$ mínimo depende de la dispersión de retardo $T_{ds}$, que es un \textbf{supuesto} sin fuente (Tabla~\ref{tab:ncs}); se adoptó $T_{ds}=1$ $\mu$s como caso base. Con él, el radio de servicio p95 de 503 m exige $N_{CS}=23$ (radio soportado de 605 m), 11 raíces por celda y 12 grupos de reutilización. Se asignaron sin conflictos entre vecinas directas (0 a un salto), pero con 21 pares a dos saltos que reutilizan el grupo y una distancia mínima de reutilización de 245 m, que coincide con la distancia entre sitios de la malla de Z1. Es una limitación del formato corto con celdas pequeñas. Con $T_{ds}=5$ $\mu$s, $N_{CS}$ sube a 46, con 22 raíces por celda y solo 6 grupos.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{$N_{CS}$ mínimo de NR según la dispersión de retardo supuesta ($\Delta f_{RA}=30$ kHz, 2 muestras de guarda, radio de servicio p95 de 503 m).}
+  \label{tab:ncs}
+  \rowcolors{2}{white}{azulclaro!45}
+  \begin{tabularx}{0.7\textwidth}{@{}Yrrrrr@{}}
+    \toprule
+    \rowcolor{azul}\cab{$T_{ds}$ ($\mu$s)} & \cab{0} & \cab{0.5} & \cab{1 (base)} & \cab{2} & \cab{5} \\
+    \midrule
+    $N_{CS}$ mínimo & 17 & 19 & 23 & 27 & 46 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia (script de parámetros de radio). Los valores de $N_{CS}$ provienen de la lista de la tabla de TS 38.211 usada por el script.}
+\end{table}
+
+El valor $N_{CS}=46$ se contrastó con la Tabla 6.3.3.1-7 de TS 38.211 \citep{ts38211} (índice 14, sin restricción). El resto de los valores de $N_{CS}$ que usa el script, incluido el 23 elegido, proviene de copias secundarias de esa tabla y no se verificó contra la especificación; tampoco se verificaron las tablas de TS 36.211 \citep{ts36211} para LTE.
 
 \subsection{Timing Advance y áreas de seguimiento}
-Con el radio de diseño, el TA en el borde de celda es de índice 8 en LTE (573 m) y 14 en NR (514 m). Las áreas de seguimiento se formaron agrupando los sitios con k-medias sobre sus coordenadas: \textbf{9 TA en LTE y 12 TA en NR}, con una referencia de unos 30 sitios por TA (supuesto) y un identificador TAC igual al número de TA, que es un marcador de posición; el TAC real lo define el operador. Una lista de TA (TAL) puede incluir una TA y sus vecinas para reducir actualizaciones en el borde.
+Con el radio de diseño, el TA en el borde de celda es de índice 8 en LTE (573 m) y 14 en NR (514 m). Las áreas de seguimiento se formaron agrupando los sitios con k-medias sobre sus coordenadas y balanceando su tamaño: \textbf{9 TA en LTE y 12 TA en NR}, con 48 a 50 sitios por TA en LTE y 43 a 46 en NR (cociente máximo/mínimo de 1.04 y 1.07), todas contiguas. Cruzan una frontera de TA el 9.2 \% de los pares de vecinas en LTE (360 pares) y el 9.8 \% en NR (469), y 6 de las TA tocan Z1 en ambas tecnologías. El Excel usa como referencia unos 30 sitios por TA (supuesto); el plan de radio cuenta los sitios de la zona de cálculo, colchón incluido, por lo que resultan más sitios por TA. El identificador TAC es igual al número de TA, que es un marcador de posición; el TAC real lo define el operador. Una lista de TA (TAL) puede incluir una TA y sus vecinas para reducir actualizaciones en el borde.
 
 %% =====================================================================
 %%  8. RESULTADOS Y OPTIMIZACION RF
@@ -668,31 +722,31 @@ Con el radio de diseño, el TA en el borde de celda es de índice 8 en LTE (573 
 \section{Resultados y optimización RF}\label{sec:opt}
 
 \subsection{Diagnóstico del diseño inicial}
-El diseño inicial, con azimuts nominales, no alcanzaba la meta en LTE: la cobertura de área era 94.9 \% (por debajo del 95 \%) y 97.3 \% en NR, y la zona Z1, con pérdida O2I y mayor $\sigma$, era la más débil (91.2 \% en LTE y 95.0 \% en NR). La Figura~\ref{fig:comp} compara los diseños antes y después.
+El diseño inicial (275 sitios LTE y 334 NR, con azimuts nominales) ya superaba el 95 \% en el total, con 96.5 \% en LTE y 97.6 \% en NR, pero la zona Z1, con pérdida O2I y mayor $\sigma$, quedaba por debajo de la meta en las dos tecnologías (91.5 \% en LTE y 94.98 \% en NR). La Figura~\ref{fig:comp} compara los diseños antes y después.
 
 \subsection{Plan de optimización}
-Se aplicó una búsqueda por etapas, optimizando una variable cada vez con las demás fijas: (1) tilt eléctrico en Z1, (2) tilt en el resto de zonas, (3) rotación global de azimut y (4) potencia adicional en los sectores de Z1 (hasta +3 dB, \textbf{supuesto} sobre el valor del Excel). La Tabla~\ref{tab:etapas} muestra la búsqueda en LTE.
+Se aplicó una búsqueda por etapas, optimizando una variable cada vez con las demás fijas: (1) tilt eléctrico en Z1, (2) tilt en el resto de zonas, (3) rotación global de azimut y (4) potencia adicional en los sectores de Z1 (hasta +3 dB, \textbf{supuesto} sobre el valor del Excel). La Tabla~\ref{tab:etapas} muestra la búsqueda en LTE y en NR.
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{Búsqueda por etapas en LTE (cobertura de área con sombra).}
+  \caption{Búsqueda por etapas en LTE y NR (cobertura de área con sombra, \%).}
   \label{tab:etapas}
   \rowcolors{2}{white}{azulclaro!45}
-  \begin{tabularx}{\textwidth}{@{}lYrrr@{}}
+  \begin{tabularx}{\textwidth}{@{}lYrrrr@{}}
     \toprule
-    \rowcolor{azul}\cab{Etapa} & \cab{Configuración} & \cab{Cobertura (\%)} & \cab{SINR p5 (dB)} & \cab{Z1 (\%)} \\
+    \rowcolor{azul}\cab{Etapa} & \cab{Configuración} & \cab{LTE total} & \cab{LTE Z1} & \cab{NR total} & \cab{NR Z1} \\
     \midrule
-    Base & Azimut nominal, sin cambios & 94.87 & $-3.9$ & 91.2 \\
-    1 & Tilt Z1 de $-4$, $-2$, $+2$ (mejor: $-2$) & 94.88 & $-4.2$ & 89.5 \\
-    2 & Tilt resto de $-2$ a $+2$ (sin mejora; se deja 0) & 94.88 & $-4.2$ & 89.5 \\
-    3 & Rotación de 15°, 30°, 45°, 60° (mejor: 30°) & 96.02 & $-2.5$ & 91.5 \\
-    4 & Potencia Z1 de +1, +2, +3 dB (mejor: +3 dB) & 96.57 & $-2.6$ & 95.3 \\
+    Base & Azimut nominal, sin cambios & 96.51 & 91.5 & 97.62 & 95.0 \\
+    1 & Tilt en Z1 de $-4$, $-2$, $+2$ (LTE: ninguno mejora; NR: $+2$) & 96.51 & 91.5 & 97.65 & 95.3 \\
+    2 & Tilt en el resto de $-2$ a $+2$ (sin mejora; se deja 0) & 96.51 & 91.5 & 97.65 & 95.3 \\
+    3 & Rotación de 15°, 30°, 45°, 60° (mejor: 30°) & 97.23 & 92.6 & 98.37 & 96.3 \\
+    4 & Potencia Z1 de +1, +2, +3 dB (mejor: +3 dB) & 97.63 & 95.9 & 98.59 & 98.1 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia (salida del script de optimización). El tilt tuvo un efecto muy pequeño; la rotación del azimut fue la palanca principal (hipótesis, no verificada: los sectores quedan entre los sitios vecinos en lugar de enfrentados).}
+  \fuente{Elaboración propia (salida del script de optimización). El tilt tuvo un efecto muy pequeño; la rotación del azimut fue la palanca principal (+0.7 puntos en LTE y en NR en la etapa 3; hipótesis, no verificada: los sectores quedan entre los sitios vecinos en lugar de enfrentados).}
 \end{table}
 
-En NR la combinación elegida fue la misma: rotación de 30°, tilt eléctrico de +2° en Z1 (en LTE, $-2^\circ$) y +3 dB de potencia en Z1. El tilt se modela como tilt total (eléctrico más mecánico) y no se evaluaron por separado. No se aplicó densificación porque la cobertura ya cumple con la meta; se recomienda reservarla para las zonas que lo requieran tras una calibración con mediciones.
+La combinación elegida fue la rotación de 30° y +3 dB de potencia en Z1 en ambas tecnologías, más un tilt de +2° en Z1 solo en NR; en LTE ningún tilt mejoró el diseño base. El tilt se modela como tilt total (eléctrico más mecánico) y no se evaluaron por separado. La optimización de RF no añadió sitios; los 18 sitios de reserva de LTE se describen en la Sección~6.3. Se recomienda reservar la densificación adicional para las zonas que lo requieran tras una calibración con mediciones.
 
 \subsection{Resultados antes y después}
 \begin{table}[!htbp]
@@ -704,29 +758,29 @@ En NR la combinación elegida fue la misma: rotación de 30°, tilt eléctrico d
     \toprule
     \rowcolor{azul}\cab{Indicador} & \cab{LTE antes} & \cab{LTE después} & \cab{NR antes} & \cab{NR después} \\
     \midrule
-    Cobertura de área con sombra, total (\%) & 94.9 & \textbf{96.6} & 97.3 & \textbf{98.4} \\
-    Cobertura Z1 (\%) & 91.2 & 95.3 & 95.0 & 98.1 \\
-    Cobertura Z2 (\%) & 95.1 & 96.8 & 97.6 & 98.4 \\
-    Cobertura Z3 (\%) & 95.5 & 96.6 & 97.6 & 98.4 \\
+    Cobertura de área con sombra, total (\%) & 96.5 & \textbf{97.6} & 97.6 & \textbf{98.6} \\
+    Cobertura Z1 (\%) & 91.5 & 95.9 & 95.0 & 98.1 \\
+    Cobertura Z2 (\%) & 97.2 & 97.9 & 98.0 & 98.7 \\
+    Cobertura Z3 (\%) & 96.9 & 97.7 & 97.8 & 98.6 \\
     Área con RSRP mediano $\geq-105$ dBm (\%) & 100 & 100 & 100 & 100 \\
-    Área con prob. puntual $\geq 90\,\%$ (\%) & 83.4 & 93.3 & 92.9 & 99.0 \\
-    RSRP percentil 5 (dBm) & $-98.6$ & $-95.1$ & $-95.5$ & $-92.0$ \\
-    SINR percentil 5 / 50 (dB) & $-3.9$ / 3.4 & $-2.6$ / 3.7 & $-4.8$ / 2.9 & $-3.1$ / 3.7 \\
-    RSRQ percentil 5 (dB) & $-16.2$ & $-15.3$ & $-16.8$ & $-15.7$ \\
-    Throughput p5 / p50 / p95 (Mbps) & 5.3 / 18 / 52.9 & 6.8 / 18.8 / 52.5 & 24.5 / 92.1 / 334.2 & 33.7 / 102.1 / 332.8 \\
+    Área con prob. puntual $\geq 90\,\%$ (\%) & 90.7 & 98.0 & 94.2 & 99.7 \\
+    RSRP percentil 5 (dBm) & $-96.3$ & $-93.3$ & $-94.9$ & $-91.5$ \\
+    SINR percentil 5 / 50 (dB) & $-3.6$ / 3.2 & $-2.6$ / 3.7 & $-4.5$ / 3.0 & $-3.0$ / 3.7 \\
+    RSRQ percentil 5 (dB) & $-15.9$ & $-15.3$ & $-16.6$ & $-15.6$ \\
+    Throughput p5 / p50 / p95 (Mbps) & 5.7 / 17.6 / 48.7 & 6.9 / 18.7 / 49.2 & 26.1 / 93.6 / 331.2 & 34.6 / 102.8 / 330.1 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia (hoja Optimizacion\_GIS del Excel). La cobertura se mide sobre la zona de diseño de 90.1 km$^2$.}
+  \fuente{Elaboración propia (scripts de comparación y de optimización). ``Antes'' es la misma red de 275 sitios LTE y 334 NR con azimut nominal; ``después'' es la red optimizada. La cobertura se mide sobre la zona de diseño de 90.1 km$^2$. RSRQ y throughput se obtuvieron de los percentiles de SINR.}
 \end{table}
 
 \figvert[1.0]{comparacion_LTE.png}{comparacion_NR.png}{LTE}{NR}{Comparación antes/después: CDF de RSRP, histograma de SINR y cobertura por zona.}{fig:comp}{Elaboración propia.}
 
 \subsection{Histogramas y distribución acumulada de RSRP}
-La Figura~\ref{fig:cdf} muestra la distribución acumulada de RSRP y la Figura~\ref{fig:hist} los histogramas de RSRP y SINR. En la Tabla~\ref{tab:bins} se resume el porcentaje de área por rango. En LTE, el 99.5 \% del área tiene RSRP de $-100$ dBm o más, y en el caso mediano ningún píxel baja de $-105$ dBm.
+La Figura~\ref{fig:cdf} muestra la distribución acumulada de RSRP y la Figura~\ref{fig:hist} los histogramas de RSRP y SINR. En la Tabla~\ref{tab:bins} se resume el porcentaje de área por rango. En LTE, el 99.96 \% del área tiene RSRP de $-100$ dBm o más, y en el caso mediano ningún píxel baja de $-105$ dBm.
 
-\figvert[0.74]{cdf_RSRP_LTE.png}{cdf_RSRP_NR.png}{LTE}{NR}{Distribución acumulada del RSRP.}{fig:cdf}{Elaboración propia. Se muestran las marcas de $-105$ dBm y del 95 \% del área.}
+\figpar{cdf_RSRP_LTE.png}{cdf_RSRP_NR.png}{LTE}{NR}{Distribución acumulada del RSRP.}{fig:cdf}{Elaboración propia. Se muestran las marcas de $-105$ dBm y del 95 \% del área.}
 
-\figvert[1.0]{hist_LTE.png}{hist_NR.png}{LTE}{NR}{Histogramas de RSRP y SINR.}{fig:hist}{Elaboración propia.}
+\figdos[1.0]{hist_LTE.png}{hist_NR.png}{LTE}{NR}{Histogramas de RSRP y SINR.}{fig:hist}{Elaboración propia.}
 
 \begin{table}[!htbp]
   \centering\small
@@ -737,50 +791,155 @@ La Figura~\ref{fig:cdf} muestra la distribución acumulada de RSRP y la Figura~\
     \toprule
     \rowcolor{azul}\cab{Magnitud} & \cab{Rango} & \cab{LTE (\%)} & \cab{NR (\%)} & \cab{Unidad} \\
     \midrule
-    RSRP & $-105$ a $-100$ & 0.53 & 0.00 & dBm \\
-    RSRP & $-100$ a $-95$ & 4.79 & 0.68 & dBm \\
-    RSRP & $-95$ a $-90$ & 31.13 & 17.37 & dBm \\
-    RSRP & $-90$ a $-80$ & 54.68 & 58.13 & dBm \\
-    RSRP & $-80$ a $-60$ & 8.87 & 23.80 & dBm \\
-    SINR & $-10$ a $-5$ & 0.63 & 1.47 & dB \\
-    SINR & $-5$ a 0 & 22.88 & 23.99 & dB \\
-    SINR & 0 a 5 & 34.73 & 32.25 & dB \\
-    SINR & 5 a 10 & 24.09 & 21.73 & dB \\
-    SINR & 10 a 15 & 13.88 & 12.49 & dB \\
-    SINR & 15 a 30 & 3.80 & 8.07 & dB \\
+    RSRP & $-105$ a $-100$ & 0.04 & 0.00 & dBm \\
+    RSRP & $-100$ a $-95$ & 1.36 & 0.07 & dBm \\
+    RSRP & $-95$ a $-90$ & 26.07 & 15.60 & dBm \\
+    RSRP & $-90$ a $-80$ & 61.91 & 58.96 & dBm \\
+    RSRP & $-80$ a $-40$ & 10.63 & 25.37 & dBm \\
+    SINR & $-10$ a $-5$ & 0.22 & 1.04 & dB \\
+    SINR & $-5$ a 0 & 22.81 & 23.96 & dB \\
+    SINR & 0 a 5 & 35.77 & 32.49 & dB \\
+    SINR & 5 a 10 & 25.02 & 21.95 & dB \\
+    SINR & 10 a 15 & 14.17 & 12.65 & dB \\
+    SINR & 15 a 30 & 2.01 & 7.90 & dB \\
     \bottomrule
   \end{tabularx}
   \fuente{Elaboración propia (informe de cobertura, \textsc{csv} generado por el script de análisis). Los rangos de NR se tomaron del diseño con 8 haces SSB.}
 \end{table}
 
 \subsection{Análisis de sensibilidad}\label{sec:sens}
-Para saber cuánto dependen los resultados de los supuestos se varió un parámetro a la vez (Tabla~\ref{tab:sens}). El resultado más importante es que \textbf{LTE tiene poco margen}: con $\sigma=10$ dB, un foliage de 3 dB o 3 dB menos de potencia, la cobertura cae por debajo de 95 \%. NR conserva más margen. Usar los valores por defecto del 3GPP (altura de 25 m y $\sigma=6$ dB) sube la cobertura a 98.7 \% en LTE y 99.6 \% en NR; por eso los valores elegidos son conservadores. La pérdida adicional por clutter (arbolado 3 dB, arbustos 1 dB y cultivo 1 dB, supuesto sin calibrar) resta menos de 0.3 puntos.
+Para saber cuánto dependen los resultados de los supuestos se varió un parámetro a la vez (Tabla~\ref{tab:sens}). El resultado más importante es que \textbf{LTE cumple el 95 \% en las nueve variantes, pero con margen fino}: con 3 dB menos de potencia (95.09 \%) y con $\sigma=10$ dB (95.15 \%) queda a solo 0.09 y 0.15 puntos de la meta, y en Z1 la cobertura LTE baja de 95 \% con $-3$ dB de potencia (92.59 \%), con $\sigma=10$ dB (93.29 \%) y con foliage de 3 dB (93.87 \%). NR tiene más holgura (peor caso: 96.71 \%). Usar los valores por defecto del 3GPP (altura de 25 m y $\sigma=6$ dB) sube la cobertura a 99.3 \% en LTE y 99.7 \% en NR; por eso los valores elegidos son conservadores. La pérdida adicional por clutter (arbolado 3 dB, arbustos 1 dB y cultivo 1 dB, supuesto sin calibrar) resta menos de 0.2 puntos. Con el criterio más estricto de probabilidad puntual de 90 \% (columnas ``punt.''), LTE es mucho más sensible: cae a 87.7 \% con $\sigma=10$ dB, a 91.5 \% con foliage de 3 dB y a 84.4 \% con 3 dB menos de potencia.
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{Análisis de sensibilidad: cobertura de área con sombra (\%).}
+  \caption{Análisis de sensibilidad: cobertura de área con sombra y probabilidad puntual $\geq 90\,\%$ (\%).}
   \label{tab:sens}
   \rowcolors{2}{white}{azulclaro!45}
-  \begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+  \begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
     \toprule
-    \rowcolor{azul}\cab{Escenario} & \cab{LTE total} & \cab{LTE Z1} & \cab{NR total} & \cab{NR Z1} \\
+    \rowcolor{azul}\cab{Escenario} & \cab{LTE total} & \cab{LTE Z1} & \cab{LTE punt.} & \cab{NR total} & \cab{NR Z1} & \cab{NR punt.} \\
     \midrule
-    Diseño actual ($h_{BS}$ 30 m, $\sigma$ 8 dB, foliage 1 dB) & 96.57 & 95.3 & 98.38 & 98.1 \\
-    $h_{BS}=25$ m (valor por defecto TR 38.901) & 96.67 & 96.7 & 98.43 & 98.5 \\
-    $\sigma=6$ dB (UMa NLOS, TR 38.901) & 98.65 & 97.6 & 99.58 & 99.2 \\
-    $h_{BS}=25$ m y $\sigma=6$ dB & 98.67 & 98.4 & 99.60 & 99.5 \\
-    $\sigma=10$ dB (conservador) & 93.76 & 92.4 & 96.39 & 96.3 \\
-    Foliage de 3 dB & 94.59 & 93.0 & 97.26 & 97.0 \\
-    Potencia $-3$ dB en todos los sectores & 93.32 & 91.5 & 96.50 & 96.2 \\
-    Sin los $+3$ dB de potencia en Z1 & 96.02 & 91.5 & 98.11 & 96.3 \\
-    Pérdida adicional por clutter (supuesto) & 96.38 & 95.3 & 98.26 & 98.1 \\
+    Diseño actual ($h_{BS}$ 30 m, $\sigma$ 8 dB, foliage 1 dB) & 97.63 & 95.91 & 98.04 & 98.59 & 98.11 & 99.69 \\
+    $h_{BS}=25$ m (valor por defecto TR 38.901) & 97.75 & 96.75 & 98.15 & 98.64 & 98.54 & 99.82 \\
+    $\sigma=6$ dB (UMa NLOS, TR 38.901) & 99.26 & 97.90 & 99.43 & 99.67 & 99.25 & 99.95 \\
+    $h_{BS}=25$ m y $\sigma=6$ dB & 99.30 & 98.34 & 99.52 & 99.69 & 99.46 & 99.95 \\
+    $\sigma=10$ dB (conservador) & 95.15 & 93.29 & 87.69 & 96.71 & 96.29 & 97.02 \\
+    Foliage de 3 dB & 96.11 & 93.87 & 91.50 & 97.58 & 96.99 & 98.10 \\
+    Potencia $-3$ dB en todos los sectores & 95.09 & 92.59 & 84.37 & 96.88 & 96.25 & 95.75 \\
+    Sin los $+3$ dB de potencia en Z1 & 97.23 & 92.59 & 96.67 & 98.37 & 96.26 & 99.22 \\
+    Pérdida adicional por clutter (supuesto) & 97.48 & 95.89 & 97.31 & 98.48 & 98.09 & 99.51 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia (hoja Sensibilidad\_GIS). Que $h_{BS}=25$ m suba ligeramente la cobertura es un efecto del modelo y no una afirmación física.}
+  \fuente{Elaboración propia (script de sensibilidad). ``Punt.'' es el porcentaje de área con probabilidad de cobertura puntual de al menos 90 \%. Que $h_{BS}=25$ m suba ligeramente la cobertura es un efecto del modelo y no una afirmación física.}
 \end{table}
 
+La Figura~\ref{fig:tornado} resume el efecto de cada supuesto sobre la cobertura de área total, en puntos porcentuales respecto del diseño base. En LTE, los factores que más la reducen son la potencia ($-2.54$ puntos con $-3$ dB), $\sigma=10$ dB ($-2.48$) y el foliage de 3 dB ($-1.52$), y el que más la aumenta es $\sigma=6$ dB ($+1.63$). En NR, $\sigma=10$ dB resta 1.88 puntos, la potencia de $-3$ dB resta 1.71 y el foliage resta 1.01, mientras que $\sigma=6$ dB suma 1.08.
+
+\fig[0.85\linewidth]{tornado_sensibilidad.png}{Efecto de cada supuesto sobre la cobertura de área total (puntos porcentuales respecto del diseño base).}{fig:tornado}{Elaboración propia (script de sensibilidad), LTE y NR.}
+
+\subsection{Robustez frente a la sombra (Monte Carlo)}\label{sec:mc}
+La cobertura de área con sombra de la métrica (2) es un valor esperado calculado de forma analítica. Para comprobar que no depende de una realización particular se sorteó la sombra log-normal ($\sigma=8$ dB) en 300 realizaciones del mapa, primero con sombra independiente entre píxeles y luego con sombra correlacionada en el espacio, con distancias de correlación de 25, 50, 100 y 200 m (Tabla~\ref{tab:mc}). Con sombra independiente, la media de las 300 realizaciones coincide con el valor analítico (97.625 \% frente a 97.626 \% en LTE y 98.585 \% frente a 98.586 \% en NR). Al aumentar la correlación crece la dispersión entre realizaciones: en LTE, la desviación estándar pasa de 0.045 a 0.328 puntos (de 25 a 200 m) y el intervalo que contiene el 95 \% de las realizaciones llega a 96.90--98.20 \%; en NR llega a 98.13--98.99 \%. En las 300 realizaciones y en todos los casos la cobertura fue de al menos 95 \%. Estas cifras tienen tres cautelas: la distancia de correlación es un supuesto sin fuente; 300 realizaciones solo permiten afirmar lo observado en ellas y no una probabilidad exacta; y solo se sortea la sombra con $\sigma=8$ dB fijo, por lo que no se cubre la incertidumbre del propio modelo, que se explora con la Tabla~\ref{tab:sens}.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Cobertura de área con sombra en 300 realizaciones de Monte Carlo (\%).}
+  \label{tab:mc}
+  \rowcolors{2}{white}{azulclaro!45}
+  \begin{tabularx}{\textwidth}{@{}llrrrr@{}}
+    \toprule
+    \rowcolor{azul}\cab{Tec.} & \cab{Sombra} & \cab{Media} & \cab{Desv. est.} & \cab{P2.5} & \cab{P97.5} \\
+    \midrule
+    LTE & Independiente & 97.625 & 0.038 & 97.544 & 97.702 \\
+    LTE & Correlacionada, 25 m & 97.630 & 0.045 & 97.549 & 97.714 \\
+    LTE & Correlacionada, 50 m & 97.629 & 0.086 & 97.467 & 97.800 \\
+    LTE & Correlacionada, 100 m & 97.628 & 0.169 & 97.296 & 97.966 \\
+    LTE & Correlacionada, 200 m & 97.601 & 0.328 & 96.900 & 98.202 \\
+    NR & Independiente & 98.585 & 0.031 & 98.523 & 98.642 \\
+    NR & Correlacionada, 25 m & 98.591 & 0.032 & 98.527 & 98.651 \\
+    NR & Correlacionada, 50 m & 98.590 & 0.064 & 98.459 & 98.723 \\
+    NR & Correlacionada, 100 m & 98.589 & 0.121 & 98.337 & 98.798 \\
+    NR & Correlacionada, 200 m & 98.569 & 0.223 & 98.132 & 98.990 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia (script de Monte Carlo). Valor analítico: 97.626 \% (LTE) y 98.586 \% (NR). P2.5 y P97.5 son los percentiles 2.5 y 97.5 de las 300 realizaciones.}
+\end{table}
+
+\figpar{montecarlo_LTE.png}{montecarlo_NR.png}{LTE}{NR}{Cobertura de área en las 300 realizaciones de Monte Carlo.}{fig:mc}{Elaboración propia (script de Monte Carlo).}
+
+\subsection{Penetración en interiores (O2I) por zona}\label{sec:o2i}
+El criterio de diseño exige el RSRP de $-105$ dBm en interior de baja pérdida en Z1 y en exterior en Z2 y Z3. Para saber qué ocurre con los usuarios en interior fuera de Z1 se evaluó la cobertura de cada zona en tres escenarios (exterior, interior de baja pérdida e interior de alta pérdida) y se combinó con una fracción de usuarios en interior $f_{int}=0.7$ en las tres zonas, que es un \textbf{supuesto sin fuente} (Tabla~\ref{tab:o2i}). La red cumple la meta en exterior (98.0 \% en LTE y 98.8 \% en NR en la zona de diseño) y en el interior del núcleo Z1 (95.9 \% y 98.1 \%), pero no para usuarios en interior en Z2 y Z3: con $f_{int}=0.7$, la cobertura combinada de la zona de diseño es \textbf{72.2 \% en LTE y 75.4 \% en NR}, frente a la meta de 95 \%. El barrido de $f_{int}$ en LTE muestra que la cobertura combinada baja de 98.0 \% (sin usuarios en interior) a 79.6 \%, 70.3 \% y 61.1 \% con 50, 75 y 100 \% de usuarios en interior. Cubrir el interior fuera de Z1 requeriría más sitios o soluciones específicas, que no se evaluaron.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Cobertura de área con sombra (RSRP $\geq-105$ dBm) por zona y escenario de penetración (\%).}
+  \label{tab:o2i}
+  \rowcolors{2}{white}{azulclaro!45}
+  \begin{tabularx}{\textwidth}{@{}lYYYYYYYY@{}}
+    \toprule
+    \rowcolor{azul}\cab{Zona} & \cab{LTE ext.} & \cab{LTE int. baja} & \cab{LTE int. alta} & \cab{LTE comb.} & \cab{NR ext.} & \cab{NR int. baja} & \cab{NR int. alta} & \cab{NR comb.} \\
+    \midrule
+    Z1 & 99.99 & 95.91 & 76.45 & 97.13 & 100.00 & 98.11 & 72.89 & 98.68 \\
+    Z2 & 97.93 & 58.39 & 22.18 & 70.25 & 98.70 & 62.80 & 16.72 & 73.57 \\
+    Z3 & 97.67 & 55.46 & 19.43 & 68.12 & 98.56 & 59.96 & 14.53 & 71.54 \\
+    \midrule
+    Diseño & 98.04 & 61.09 & 26.65 & \textbf{72.17} & 98.78 & 65.30 & 21.60 & \textbf{75.35} \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia (script de O2I por zonas). ``Comb.'' es la combinación con $f_{int}=0.7$ en las tres zonas (supuesto sin fuente); la meta es 95 \%. La cobertura ``int. baja'' de Z1 es la que se usa como criterio de diseño en esa zona.}
+\end{table}
+
+\subsection{Criterio de SINR y cobertura entre nodos}
+Además del RSRP, se midió qué parte de la zona de diseño supera varios umbrales de SINR según la carga de la red (Tabla~\ref{tab:sinrcrit}; diseño optimizado, sin O2I). A carga completa (100 \%, caso pesimista), el 99.98 \% del área en LTE y el 99.79 \% en NR supera $-6.7$ dB (umbral de referencia, supuesto), y el 76.97 \% y el 75.00 \% supera 0 dB. Con el 50 \% de carga, el área con SINR $\geq 0$ dB sube a 96.79 \% en LTE y 95.02 \% en NR, y con la carga del Excel en LTE (46.6 \%) llega a 97.77 \%. La carga de NR del Excel (2.5 \%) daría 100 \% por encima de 0 dB, pero es solo una cota superior.
+
+\begin{table}[!htbp]
+  \centering\footnotesize
+  \caption{Porcentaje de la zona de diseño con SINR mayor o igual que el umbral, según la carga.}
+  \label{tab:sinrcrit}
+  \rowcolors{2}{white}{azulclaro!45}
+  \begin{tabularx}{\textwidth}{@{}lYYYYYYY@{}}
+    \toprule
+    \rowcolor{azul}\cab{SINR $\geq$ (dB)} & \cab{LTE 100 \%} & \cab{LTE 70 \%} & \cab{LTE 50 \%} & \cab{LTE Excel (46.6 \%)} & \cab{NR 100 \%} & \cab{NR 70 \%} & \cab{NR 50 \%} \\
+    \midrule
+    $-6.7$ & 99.98 & 100.00 & 100.00 & 100.00 & 99.79 & 99.98 & 100.00 \\
+    $-3.0$ & 96.77 & 99.56 & 99.96 & 99.97 & 95.00 & 98.58 & 99.52 \\
+    0.0 & 76.97 & 88.90 & 96.79 & 97.77 & 75.00 & 86.52 & 95.02 \\
+    3.0 & 54.65 & 65.74 & 77.04 & 79.42 & 54.38 & 64.53 & 75.06 \\
+    6.0 & 35.05 & 44.68 & 54.70 & 56.81 & 37.28 & 45.58 & 54.43 \\
+    10.0 & 16.18 & 22.57 & 29.30 & 30.98 & 20.56 & 26.19 & 32.46 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia (script de criterio de SINR). Diseño optimizado, sin O2I. La carga de NR del Excel (2.5 \%) se omite por ser solo una cota superior.}
+\end{table}
+
+La cobertura entre nodos mide cuántos sitios distintos dan servicio en cada punto (RSRP $\geq-105$ dBm, sin sombra; Tabla~\ref{tab:nodos}). En LTE, el 100 \% del área tiene al menos un sitio, el 99.79 \% al menos dos y el 97.79 \% al menos tres; en NR, el 100 \%, el 100 \% y el 99.88 \%. La zona de frontera, donde el mejor y el segundo sitio difieren en menos de 6 dB, ocupa el 37.3 \% (LTE) y el 35.6 \% (NR) del área, lo que da solape para el traspaso. La densidad de 3.05 sitios/km$^2$ en LTE y de 3.71 en NR equivale a una distancia entre sitios hexagonal de 615 m y 558 m. La distancia mediana al vecino más cercano de NR (245 m) coincide con la distancia entre sitios de la malla de Z1.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Cobertura entre nodos (zona de diseño, RSRP $\geq-105$ dBm sin sombra).}
+  \label{tab:nodos}
+  \rowcolors{2}{white}{azulclaro!45}
+  \begin{tabularx}{\textwidth}{@{}Yrr@{}}
+    \toprule
+    \rowcolor{azul}\cab{Indicador} & \cab{LTE} & \cab{NR} \\
+    \midrule
+    Área con al menos 1 sitio (\%) & 100.00 & 100.00 \\
+    Área con al menos 2 sitios (\%) & 99.79 & 100.00 \\
+    Área con al menos 3 sitios (\%) & 97.79 & 99.88 \\
+    Área con mejor y segundo sitio a menos de 3 dB (\%) & 19.69 & 19.05 \\
+    Área con mejor y segundo sitio a menos de 6 dB (\%) & 37.28 & 35.59 \\
+    Diferencia mejor $-$ segundo sitio, mediana (dB) & 8.36 & 8.86 \\
+    Sitios en la zona de diseño & 275 & 334 \\
+    Densidad de sitios (sitios/km$^2$) & 3.05 & 3.71 \\
+    Distancia entre sitios hexagonal equivalente (m) & 615 & 558 \\
+    Distancia al vecino más cercano: mediana / p5 / p95 (m) & 420 / 187 / 828 & 245 / 245 / 770 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia (script de cobertura entre nodos). La distancia hexagonal equivalente es $\sqrt{2/(\sqrt{3}\,\rho)}$, con $\rho$ la densidad de sitios.}
+\end{table}
+
+
 \subsection{Cumplimiento de la meta y limitaciones}
-La meta de la consigna es RSRP $\geq-105$ dBm en al menos el 95 \% del área urbana. Con el criterio de cobertura de área con sombra, \textbf{LTE alcanza 96.6 \% y NR 98.4 \%}: cumple. Con el criterio más estricto de probabilidad puntual de 90 \% en cada píxel, LTE llega a 93.3 \% y no alcanza el 95 \%; NR llega a 99.0 \%. El resultado también depende de la interpretación del $-105$ dBm: en Z1 (el 10 \% del área) se exigió dentro de edificios, y en Z2 y Z3 en exterior (escenario mixto por zonas), y esa interpretación se adopta como criterio de diseño. La Tabla~\ref{tab:limit} resume los límites del modelo, que deben tenerse en cuenta al leer los resultados.
+La meta de la consigna es RSRP $\geq-105$ dBm en al menos el 95 \% del área urbana. Con el criterio de cobertura de área con sombra, \textbf{LTE alcanza 97.6 \% y NR 98.6 \%}: cumple, aunque en LTE con margen fino (Sección~\ref{sec:sens}). Con el criterio más estricto de probabilidad puntual de 90 \% en cada píxel, el diseño base llega a 98.0 \% en LTE y 99.7 \% en NR, y en LTE esa métrica baja de 95 \% en las variantes de estrés. El resultado depende de la interpretación del $-105$ dBm: en Z1 (el 10 \% del área) se exigió dentro de edificios, y en Z2 y Z3 en exterior (escenario mixto por zonas), y esa interpretación se adopta como criterio de diseño. Si también se exigiera en interior fuera de Z1, la meta no se cumpliría: la cobertura combinada es 72.2 \% en LTE y 75.4 \% en NR con una fracción de usuarios en interior de 0.7, que es un supuesto (Sección~\ref{sec:o2i}). La Tabla~\ref{tab:limit} resume los límites del modelo, que deben tenerse en cuenta al leer los resultados.
 
 \begin{table}[!htbp]
   \centering\footnotesize
@@ -793,16 +952,17 @@ La meta de la consigna es RSRP $\geq-105$ dBm en al menos el 95 \% del área urb
     \midrule
     Propagación & TR 38.901 UMa estadístico. El DEM y el clutter definen zonas y revisión de sitios, pero no entran en la pérdida de cada enlace: no hay difracción por relieve ni trazado de rayos. \\
     Clutter & Pérdidas por clase de suelo como supuesto sin calibrar; efecto de $-0.1$ a $-0.2$ puntos. \\
-    O2I & Solo en Z1; Z2 y Z3 se evalúan en exterior. \\
+    O2I & Solo en Z1 en el criterio de diseño; Z2 y Z3 se evalúan en exterior. Con una fracción de usuarios en interior de 0.7 en las tres zonas (supuesto sin fuente), la cobertura combinada es 72.2 \% (LTE) y 75.4 \% (NR), por debajo de la meta. \\
     Massive MIMO & 8 haces SSB fijos (4$\times$4); sin MU-MIMO ni haces de datos. El máximo de 8 SSB debe contrastarse con la TS 38.213. \\
-    Optimización & Los +3 dB en Z1 son un supuesto (debe respetar el límite de potencia del operador); el diagrama vertical de LTE es supuesto. \\
-    Margen LTE & Cobertura con margen justo: no cumple con $\sigma=10$ dB, foliage de 3 dB ni $-3$ dB de potencia. \\
-    Carga y throughput & SINR a carga completa; Shannon truncado (eficiencia 0.6). La carga de NR del Excel (2.5 \%) es baja y solo se usa como cota superior. \\
-    Plan de radio & Residuo de coincidencias de mod 3 en vecinas débiles; 1\,621 pares NR a dos saltos con el mismo grupo PRACH; $N_{CS}=46$ y 6 grupos no contrastados en TS 38.211; TAC marcador de posición. \\
+    Optimización & Los +3 dB en Z1 son un supuesto (debe respetar el límite de potencia del operador); el diagrama vertical de LTE es supuesto. El diseño incluye 18 sitios LTE de reserva. \\
+    Margen LTE & Cumple el 95 \% en las nueve variantes de sensibilidad, con margen fino: 95.09 \% con $-3$ dB de potencia y 95.15 \% con $\sigma=10$ dB. En Z1 baja de 95 \% con $-3$ dB, $\sigma=10$ dB y foliage de 3 dB. \\
+    Carga y throughput & SINR a carga completa; Shannon truncado (eficiencia 0.6). La carga de NR del Excel (2.5 \%) es baja y solo se usa como cota superior. El umbral de SINR de $-6.7$ dB es una referencia supuesta. \\
+    Plan de radio & Residuo de coincidencias de mod 3 en vecinas débiles (8.8 \% en LTE y 7.2 \% en NR); 21 pares NR a dos saltos con el mismo grupo PRACH. $T_{ds}=1$ $\mu$s es un supuesto sin fuente ($N_{CS}$ de NR entre 17 y 46 según $T_{ds}$). Solo $N_{CS}=46$ se contrastó con TS 38.211; el resto de la lista y las tablas de TS 36.211 no se verificaron. El mod 4 de NR es un criterio de planificación sin sustento normativo verificado. TAC marcador de posición. \\
+    Monte Carlo & La distancia de correlación de la sombra es un supuesto sin fuente; 300 realizaciones solo permiten afirmar lo observado en ellas; solo se sortea la sombra con $\sigma=8$ dB, sin cubrir la incertidumbre del modelo. \\
     Calibración & No hay mediciones de campo ni calibración del modelo. \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia (hoja Limitaciones del Excel).}
+  \fuente{Elaboración propia.}
 \end{table}
 
 %% =====================================================================
@@ -813,10 +973,12 @@ La meta de la consigna es RSRP $\geq-105$ dBm en al menos el 95 \% del área urb
 \subsection{Evaluación de cumplimiento de KPI}
 \begin{enumerate}[label=\arabic*.]
   \item El dimensionamiento teórico (TR 38.901 UMa, sombra de 8 dB, O2I en Z1) dio radios de 573 m (LTE) y 514 m (NR) en exterior y de 195 m y 164 m en interior de baja pérdida, con 257 eNB y 334 gNB.
-  \item La simulación sobre mapa, con 237 sitios LTE y 322 NR en la zona de diseño de 90.1 km$^2$, alcanzó una cobertura de área con RSRP $\geq-105$ dBm de \textbf{96.6 \% en LTE y 98.4 \% en NR}, por encima de la meta de 95 \%. Con el criterio de probabilidad puntual de 90 \%, LTE queda en 93.3 \%.
-  \item La optimización mejoró la cobertura en 1.7 puntos en LTE y 1.1 en NR, y en 4.1 y 3.1 puntos en Z1. La rotación del azimut en 30° fue la acción más efectiva; el tilt tuvo un efecto pequeño.
-  \item El plan de radio no tiene colisiones ni confusiones de PCI, ni coincidencias de mod~30; en LTE las raíces PRACH no se repiten a menos de 6.8 km, y en NR el formato corto obliga a reutilizar grupos a 245 m.
-  \item Las TA agrupan los sitios en 9 (LTE) y 12 (NR) áreas.
+  \item La simulación sobre mapa, con 275 sitios LTE (257 más 18 de reserva) y 334 NR en la zona de diseño de 90.1 km$^2$, alcanzó una cobertura de área con RSRP $\geq-105$ dBm de \textbf{97.6 \% en LTE y 98.6 \% en NR}, por encima de la meta de 95 \%. Con el criterio de probabilidad puntual de 90 \%, LTE queda en 98.0 \% y NR en 99.7 \%.
+  \item La optimización mejoró la cobertura en 1.1 puntos en LTE y 1.0 en NR, y en 4.4 y 3.1 puntos en Z1. La rotación del azimut en 30° fue la acción más efectiva; el tilt tuvo un efecto pequeño.
+  \item LTE cumple el 95 \% en las nueve variantes de sensibilidad, pero con margen fino (95.09 \% con $-3$ dB de potencia y 95.15 \% con $\sigma=10$ dB); NR tiene más holgura (peor caso 96.71 \%). En 300 realizaciones de la sombra, la cobertura no bajó de 95 \%.
+  \item La meta se cumple en exterior y en el interior del núcleo Z1, pero no para usuarios en interior en Z2 y Z3: la cobertura combinada es 72.2 \% (LTE) y 75.4 \% (NR) con una fracción supuesta de 70 \% de usuarios en interior.
+  \item El plan de radio no tiene colisiones ni confusiones de PCI, ni coincidencias de mod~30; en LTE las raíces PRACH no se repiten a menos de 6.6 km, y en NR el formato corto obliga a reutilizar grupos a 245 m (21 pares a dos saltos).
+  \item Las TA agrupan los sitios en 9 (LTE) y 12 (NR) áreas balanceadas.
 \end{enumerate}
 
 \subsection{Lecciones: frecuencia, radio de celda y costo}
@@ -826,18 +988,18 @@ Pasar de 1800 a 3500 MHz reduce el radio de celda en exterior de 573 a 514 m (al
 \begin{itemize}
   \item \textbf{Despliegue por fases según la demanda.} La zona Z1 concentra el 40 \% del tráfico en el 10 \% del área y es la de menor margen por la penetración O2I. Se recomienda desplegar primero Z1 y Z2 con LTE 1800 para asegurar la cobertura continua y NR 3.5 GHz para capacidad en las celdas de mayor demanda, y dejar Z3 para una segunda fase.
   \item \textbf{Validación y ajuste fino en operación.} Tras el despliegue, medir RSRP y SINR con \emph{drive tests} y datos de los terminales para ajustar la desviación de sombra, el foliage y la pérdida O2I. Con esos valores se afinan tilts y potencias, que son las palancas de menor costo.
-  \item \textbf{Proteger el margen de LTE.} La cobertura LTE es la más sensible a la sombra, al foliage y a la potencia (Tabla~\ref{tab:sens}); conviene conservar la reserva de $+3$ dB en Z1 dentro del límite de potencia del operador y priorizar el ajuste de LTE en esa zona.
-  \item \textbf{Reserva en el plan de radio.} El plan usa 22 de los 504 PCI en LTE y 42 de los 1\,008 en NR, por lo que hay amplio margen para nuevos sitios sin renumerar. Se recomienda reservar bloques de PCI y de raíces PRACH para el crecimiento, y fijar la configuración definitiva del PRACH de NR al elegir el formato.
+  \item \textbf{Proteger el margen de LTE.} La cobertura LTE es la más sensible a la sombra, al foliage y a la potencia (Tabla~\ref{tab:sens}); conviene conservar la reserva de $+3$ dB en Z1 dentro del límite de potencia del operador, mantener los sitios de reserva y priorizar el ajuste de LTE en esa zona.
+  \item \textbf{Reserva en el plan de radio.} El plan usa 23 de los 504 PCI en LTE y 54 de los 1\,008 en NR, por lo que hay amplio margen para nuevos sitios sin renumerar. Se recomienda reservar bloques de PCI y de raíces PRACH para el crecimiento, y fijar la configuración definitiva del PRACH de NR al elegir el formato y medir la dispersión de retardo real.
   \item \textbf{Capacidad a tres años.} Con el crecimiento supuesto de 14 \% anual, reevaluar la capacidad de LTE en Z1, donde una sola portadora puede quedar limitada, y considerar una segunda portadora o trasladar tráfico a NR.
+  \item \textbf{Cobertura en interiores fuera de Z1.} Con la fracción supuesta de usuarios en interior, la cobertura combinada queda lejos de la meta en Z2 y Z3 (Sección~\ref{sec:o2i}); si ese criterio se exige, habría que evaluar más sitios, celdas pequeñas o repetidores en interiores, lo que no se evaluó aquí.
 \end{itemize}
 
 \subsection{Líneas de trabajo futuro}
-Incorporar el DEM y el clutter punto a punto en el cálculo de la pérdida, simular haces de datos dinámicos y MU-MIMO en NR, y estimar el throughput de la red con carga real. Estas mejoras refinarían las predicciones, pero no cambian las conclusiones de dimensionamiento de este proyecto.
+Incorporar el DEM y el clutter punto a punto en el cálculo de la pérdida, simular haces de datos dinámicos y MU-MIMO en NR, estimar el throughput de la red con carga real y contrastar con las especificaciones 3GPP las tablas completas de $N_{CS}$ (TS 36.211 y TS 38.211) y el uso del mod~4 en NR. Estas mejoras refinarían las predicciones, pero no cambian las conclusiones de dimensionamiento de este proyecto.
 
 %% =====================================================================
 %%  10. REFERENCIAS
 %% =====================================================================
-\clearpage
 \section{Referencias bibliográficas}\label{sec:ref}
 \begingroup
 \fontsize{10pt}{12pt}\selectfont
@@ -867,10 +1029,10 @@ Todas las especificaciones 3GPP se citan sin fecha (``s.\,f.'') por no existir u
 \section{Anexos}\label{sec:anexos}
 
 \subsection*{Anexo A. Enlace al repositorio del proyecto}
-Repositorio con los scripts (01--34), los CSV de resultados, la hoja de cálculo y las capas ligeras: \url{\RepoURL}. Los archivos pesados (rasters y paquetes GIS) no se incluyen en el repositorio por su tamaño. Esta simulación se realizó con QGIS y Python, por lo que el repositorio es el archivo del proyecto.
+Repositorio con los scripts (01--40), los CSV de resultados, la hoja de cálculo y las capas ligeras: \url{\RepoURL}. Los archivos pesados (rasters y paquetes GIS) no se incluyen en el repositorio por su tamaño. En lugar de Atoll, y con la aceptación del docente, esta simulación se realizó con QGIS y Python, por lo que el repositorio es el archivo del proyecto.
 
 \subsection*{Anexo B. Tabla de parámetros de ingeniería de los sitios}
-Las dos tablas siguientes muestran una \textbf{muestra de sitios por tecnología}, distribuidos en la zona de diseño (el título de cada tabla indica cuántos). La tabla completa (410 sitios y 1\,230 sectores en LTE; 533 sitios y 1\,599 sectores en NR) está en los archivos \texttt{LTE\_transmisores.csv} y \texttt{NR\_transmisores.csv} del repositorio. El tilt es el tilt total (mecánico más eléctrico) y las coordenadas están en UTM 17S (EPSG:32717).
+Las dos tablas siguientes muestran una \textbf{muestra de sitios por tecnología}, distribuidos en la zona de diseño (el título de cada tabla indica cuántos). La tabla completa (448 sitios y 1\,344 sectores en LTE; 545 sitios y 1\,635 sectores en NR) está en los archivos \texttt{LTE\_transmisores.csv} y \texttt{NR\_transmisores.csv} del repositorio. El tilt es el tilt total (mecánico más eléctrico) y las coordenadas están en UTM 17S (EPSG:32717).
 
 {\setstretch{1.0}
 \IfFileExists{anexo_LTE.tex}{\input{anexo_LTE.tex}}{\IfFileExists{figures/anexo_LTE.tex}{\input{figures/anexo_LTE.tex}}{\par\fbox{\parbox{0.9\linewidth}{\small [Falta subir \texttt{anexo\_LTE.tex} (se genera con \texttt{34\_anexo\_latex.py}).]}}\par}}
@@ -884,7 +1046,7 @@ Capturas de las hojas del Excel del proyecto (\texttt{Planificacion\_LinkBudget\
 \figopt[0.95\linewidth]{excel_optimizacion.png}{Hoja Optimizacion\_GIS del Excel (resultados antes y después).}{fig:xl3}
 
 \subsection*{Anexo D. Proyecto de QGIS final}
-Vista general del proyecto de QGIS (\texttt{piura\_final.qgz}) con la zona de diseño, la zona de cálculo, los sitios y sectores NR y la cobertura de la red optimizada sobre la cartografía de OpenStreetMap.
-\figoptn[0.94\linewidth]{QGIS_FINAL.png}{Proyecto de QGIS final: cobertura NR sobre la zona de diseño de 90.1 km$^2$ (trazo continuo) y zona de cálculo con colchón de 2 km (trazo discontinuo).}{fig:qgisfinal}{Captura de QGIS 3.44 (EPSG:32717). Elaboración propia.}
+Vista general del proyecto de QGIS (\texttt{piura\_final.qgz}) con los sitios y el throughput máximo por usuario de NR de la red optimizada sobre la cartografía de OpenStreetMap.
+\figoptn[0.94\linewidth]{QGIS_FINAL.png}{Proyecto de QGIS final: throughput máximo por usuario en NR sobre la zona de diseño de 90.1 km$^2$, con los sitios por origen.}{fig:qgisfinal}{Captura de QGIS 3.44 (EPSG:32717). Elaboración propia.}
 
 \end{document}
