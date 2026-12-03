@@ -1,0 +1,15 @@
+tecnologia,factor,valor,cobertura,base,delta
+LTE,Desvio de la sombra (sigma),6 dB,99.26,97.63,1.63
+LTE,Desvio de la sombra (sigma),10 dB,95.15,97.63,-2.48
+LTE,Altura de antena,25 m,97.75,97.63,0.12
+LTE,Follaje,3 dB,96.11,97.63,-1.52
+LTE,Potencia de todos los sectores,-3 dB,95.09,97.63,-2.54
+LTE,Potencia solo en Z1,-3 dB,97.23,97.63,-0.4
+LTE,Perdida por clutter (supuesto),3 / 1 / 1 dB,97.48,97.63,-0.15
+NR,Desvio de la sombra (sigma),6 dB,99.67,98.59,1.08
+NR,Desvio de la sombra (sigma),10 dB,96.71,98.59,-1.88
+NR,Altura de antena,25 m,98.64,98.59,0.05
+NR,Follaje,3 dB,97.58,98.59,-1.01
+NR,Potencia de todos los sectores,-3 dB,96.88,98.59,-1.71
+NR,Potencia solo en Z1,-3 dB,98.37,98.59,-0.22
+NR,Perdida por clutter (supuesto),3 / 1 / 1 dB,98.48,98.59,-0.11
