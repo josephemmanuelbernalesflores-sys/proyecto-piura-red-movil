@@ -1,15 +1,12 @@
-# Dependencias de los scripts (Python 3.11).
-# Las versiones exactas se fijan con el comando de pip freeze del README (seccion "Como reproducir").
-numpy
-scipy
-pandas
-matplotlib
-rasterio
-geopandas
-fiona
-pyproj
-shapely
-networkx
-python-sat
-scikit-learn
-openpyxl
+# Dependencias de los scripts (Python 3.11). El script 31 usa las librerias de QGIS, que vienen con QGIS.
+fiona==1.10.1
+geopandas==1.2.0
+matplotlib==3.11.2
+numpy==2.4.6
+openpyxl==3.1.5
+pandas==3.1.1
+pyproj==3.7.2
+python-sat==1.9.dev22
+rasterio==1.4.4
+scipy==1.17.1
+shapely==2.2.0

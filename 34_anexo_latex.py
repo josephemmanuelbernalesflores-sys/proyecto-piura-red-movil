@@ -1,4 +1,4 @@
-"""34_anexo_latex.py  -- se ejecuta en VS Code (terminal), carpeta E:\\proyecto_piura.
+"""34_anexo_latex.py  -- se ejecuta en VS Code (terminal), carpeta del repositorio.
 Lee datos\\exportacion\\LTE_transmisores.csv y NR_transmisores.csv (los crea 33_exportar_datos.py)
 y escribe informe\\anexo_LTE.tex y informe\\anexo_NR.tex: tablas LaTeX (muestra de N sitios repartidos en la zona de diseno)
 para el Anexo B del informe. No modifica nada existente. Uso:  python .\\34_anexo_latex.py   (opcional: N sitios = 8)"""

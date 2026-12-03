@@ -7,8 +7,8 @@ Con eso mide:
   - Diferencia entre el mejor y el segundo mejor sitio (zona de frontera / traspaso).
   - Distancia entre sitios vecinos (ISD) y densidad de sitios.
 
-Uso (PowerShell, en E:\\proyecto_piura):   python 35_cobertura_entre_nodos.py LTE    y luego   NR
-Variable de entorno opcional: PIURA_DATOS (por defecto E:\\proyecto_piura\\datos).
+Uso (PowerShell, en la carpeta del repositorio):   python 35_cobertura_entre_nodos.py LTE    y luego   NR
+Variable de entorno opcional: PIURA_DATOS (por defecto la carpeta datos del repositorio).
 Salidas: datos\\cobertura_entre_nodos_<TECH>.csv, datos\\mapas\\mapa_multiplicidad_<TECH>.png, datos\\mapas\\mapa_solape_<TECH>.png
 """
 import os, sys, time
